@@ -253,7 +253,6 @@ export const findTrustedListEntities = async (
       .resolve(X509Api)
       .validateCertificateChain({
         certificateChain: encodedChain,
-        certificate: encodedChain[0],
         trustedCertificates: trustedList.providers.flatMap(({ certificates }) => certificates),
       })
       .catch(() => undefined)

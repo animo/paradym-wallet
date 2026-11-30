@@ -51,8 +51,7 @@ export const findTrustedX509Entity = async (
   const chain = await x509Api
     .validateCertificateChain({
       certificateChain: encodedChain,
-      certificate: encodedChain[0],
-      trustedCertificates: x509Config.trustedCertificates,
+      trustedCertificates: x509Config.trustedCertificates ?? [],
     })
     .catch(() => null)
 
