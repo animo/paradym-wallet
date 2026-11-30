@@ -14,7 +14,7 @@ import {
   parseAccessCertificate,
   validateAccessCertificate,
 } from '@owf/eudi-access-certificate'
-import { getNotifiedTrustedEntities, LoTEProfile, validateLoTEProfile } from '@owf/eudi-lote'
+import { getNotifiedTrustedEntities, LoteProfile, validateLoteProfile } from '@owf/eudi-lote'
 import { parseCertificate } from '@owf/x509'
 import type { TrustedEntity, TrustMechanismConfiguration } from './trustMechanism'
 
@@ -51,11 +51,11 @@ type TrustedList = {
 // The lists of providers of access certificates and of registration certificates (ETSI TS 119 475)
 const trustedListTypes = {
   accessCertificate: {
-    profile: LoTEProfile.EUWRPACProvidersList,
+    profile: LoteProfile.EuWrpacProvidersList,
     serviceType: 'http://uri.etsi.org/19602/SvcType/WRPAC/Issuance',
   },
   registrationCertificate: {
-    profile: LoTEProfile.EUWRPRCProvidersList,
+    profile: LoteProfile.EuWrprcProvidersList,
     serviceType: 'http://uri.etsi.org/19602/SvcType/WRPRC/Issuance',
   },
 }
@@ -117,7 +117,7 @@ const fetchTrustedList = async (
   })
   if (!isValid) throw new Error('The signature of the trusted list is invalid')
 
-  const result = validateLoTEProfile(JsonEncoder.fromBase64Url(jws.split('.')[1]), profile, {
+  const result = validateLoteProfile(JsonEncoder.fromBase64Url(jws.split('.')[1]), profile, {
     mode: 'compat',
     allowedTerritories: [config.territory, 'EU'],
   })
