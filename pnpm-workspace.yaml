@@ -5,7 +5,6 @@ packages:
 nodeLinker: hoisted
 
 overrides:
-  react-native-fs: 'catalog:'
   # Keep a single React/React Native copy. Several native modules (askar, masked-view)
   # and the wallet-sdk declare open-ended react-native peer ranges, and react-dom
   # (via react-native-web/tamagui) would otherwise drag in newer react than the
