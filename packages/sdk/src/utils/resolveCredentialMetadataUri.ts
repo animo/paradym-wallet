@@ -1,4 +1,4 @@
-import { TypedArrayEncoder, X509Certificate } from '@credo-ts/core'
+import { TypedArrayEncoder, X509Service } from '@credo-ts/core'
 import { fetchCredentialMetadata } from '@owf/eudi-sca'
 import type { ParadymWalletSdk } from '../ParadymWalletSdk'
 
@@ -12,7 +12,9 @@ export const jwtSignatureVerifier = (sdk: ParadymWalletSdk) => {
     }
 
     // Parse the certificate and get the public JWK
-    const leafCertificate = X509Certificate.fromEncodedCertificate(leafCertificateEncoded)
+    const leafCertificate = X509Service.parseCertificate(sdk.agent.context, {
+      encodedCertificate: leafCertificateEncoded,
+    })
     const publicJwk = leafCertificate.publicJwk
 
     const verifyResult = await sdk.agent.kms.verify({

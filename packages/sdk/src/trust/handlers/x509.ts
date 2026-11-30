@@ -3,8 +3,9 @@ import {
   type EncodedX509Certificate,
   type JwsSignerX5c,
   X509Api,
-  X509Certificate,
+  type X509Certificate,
   X509ModuleConfig,
+  X509Service,
 } from '@credo-ts/core'
 import type { OpenId4VciResolvedCredentialOffer, OpenId4VpResolvedAuthorizationRequest } from '@credo-ts/openid4vc'
 import { eudiEntityId, noneEntityId, x509CertificateEntityId, x509EntityId } from '../entityId'
@@ -42,34 +43,27 @@ export const findTrustedX509Entity = async (
   const x509Config = agentContext.dependencyManager.resolve(X509ModuleConfig)
   const x509Api = agentContext.dependencyManager.resolve(X509Api)
 
-  const encodedChain = certificateChain.map((certificate) =>
-    typeof certificate === 'string' ? certificate : certificate.toString('base64')
-  )
-
   // FIXME: we should return the x509 cert that was matched, then we can just see if it's in
   // the list of hardcoded trusted certificates
   const chain = await x509Api
     .validateCertificateChain({
-      certificateChain: encodedChain,
-      certificate: encodedChain[0],
-      trustedCertificates: x509Config.trustedCertificates,
+      certificateChain,
+      trustedCertificates: x509Config.trustedCertificates ?? [],
     })
     .catch(() => null)
 
   if (!chain) return undefined
 
   // The validated chain starts at the trusted certificate and ends at the leaf
-  const entity = trustedX509Entities.find((entity) =>
-    X509Certificate.fromEncodedCertificate(entity.certificate).equal(chain[0])
-  )
+  const parseCertificate = (encodedCertificate: EncodedX509Certificate) =>
+    X509Service.parseCertificate(agentContext, { encodedCertificate })
+  const entity = trustedX509Entities.find((entity) => parseCertificate(entity.certificate).equal(chain[0]))
   if (!entity) return undefined
 
   const child = chain
     .slice(1)
     .reverse()
-    .map((certificate) =>
-      entity.children?.find((child) => X509Certificate.fromEncodedCertificate(child.certificate).equal(certificate))
-    )
+    .map((certificate) => entity.children?.find((child) => parseCertificate(child.certificate).equal(certificate)))
     .find((child) => child !== undefined)
 
   return { entity, child }

@@ -1,4 +1,4 @@
-import { TypedArrayEncoder, X509Certificate, X509Service } from '@credo-ts/core'
+import { TypedArrayEncoder, X509Service } from '@credo-ts/core'
 import {
   getOpenId4VcCredentialMetadata,
   getPasoCredentialMetadata,
@@ -238,7 +238,7 @@ export async function verifyPasoCredentialMetadataJwt(
   assertBase64DerCertificates(x5c)
 
   // 2. Signature, using the key of the x5c leaf certificate.
-  const leafCertificate = X509Certificate.fromEncodedCertificate(x5c[0])
+  const leafCertificate = X509Service.parseCertificate(sdk.agent.context, { encodedCertificate: x5c[0] })
   const verifyResult = await sdk.agent.kms.verify({
     signature,
     key: { publicJwk: leafCertificate.publicJwk.toJson() },
@@ -295,7 +295,7 @@ export async function verifyPasoCredentialMetadataJwt(
     )
   }
 
-  const credentialLeaf = X509Certificate.fromEncodedCertificate(binding.x5c[0])
+  const credentialLeaf = X509Service.parseCertificate(sdk.agent.context, { encodedCertificate: binding.x5c[0] })
   if (leafCertificate.subject !== credentialLeaf.subject) {
     throw new Error("PaSO credential metadata JWT 'x5c' leaf subject does not match the credential's leaf subject")
   }
