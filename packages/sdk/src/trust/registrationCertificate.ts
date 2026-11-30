@@ -1,4 +1,4 @@
-import { type AgentContext, JwsService, TypedArrayEncoder } from '@credo-ts/core'
+import { type AgentContext, deepEquality, JwsService, TypedArrayEncoder } from '@credo-ts/core'
 import type {
   OpenId4VciCredentialConfigurationSupportedWithFormats,
   OpenId4VciResolvedCredentialOffer,
@@ -14,6 +14,7 @@ import {
   decodeRegistrationCertificateJwt,
   hasAttestationProviderEntitlement,
   type OverAskingResult,
+  type ProvidedAttestation,
   type RegistrationCertificatePayload,
 } from '@owf/eudi-registration-certificate'
 import { getLocale } from '../config/locale'
@@ -154,14 +155,10 @@ export const checkOfferForRegistration = async (
     const relevantPayloads = registrationCertificates.flatMap((registrationCertificate, i) =>
       isRelevant(registrationCertificate, id) ? [payloads[i]] : []
     )
-    // `provides_attestations` registers credentials as DCQL does, so the offered credential is checked as a query for it.
-    // A DCQL id only has alphanumeric, `_` and `-` characters, and a configuration id often has dots.
-    const result = checkOverAsking(
-      {
-        credentials: [
-          { id: id.replace(/[^\w-]/g, '_'), format: configuration.format, meta: getCredentialMeta(configuration) },
-        ],
-      },
+    const result = checkProvidedAttestations(
+      id,
+      index,
+      configuration,
       relevantPayloads.flatMap((payload) =>
         payload && hasAttestationProviderEntitlement(payload.entitlements) ? (payload.provides_attestations ?? []) : []
       )
@@ -169,10 +166,7 @@ export const checkOfferForRegistration = async (
 
     // A registration certificate that couldn't be verified may be from a provider on a list the wallet couldn't load
     if (!result.valid && !providers.isEveryListLoaded && relevantPayloads.some((payload) => !payload)) return undefined
-    return {
-      valid: result.valid,
-      issues: result.issues.map((issue) => ({ ...issue, path: ['credentials', index, ...issue.path.slice(2)] })),
-    }
+    return result
   })
 
   // Each registration certificate is of the same issuer, as it is bound to the same access certificate
@@ -188,6 +182,59 @@ export const checkOfferForRegistration = async (
     registrationCertificate,
   }
 }
+
+/**
+ *
+ * Whether `provides_attestations` registers an offered credential: one of the same format whose `meta` the
+ * offered credential stays within, as `checkOverAsking` matches a requested credential. Not `checkOverAsking`
+ * itself, as it validates a DCQL query, whose ids can't have the dots of many credential configuration ids.
+ *
+ */
+export const checkProvidedAttestations = (
+  id: string,
+  index: number,
+  configuration: OpenId4VciCredentialConfigurationSupportedWithFormats,
+  providedAttestations: ProvidedAttestation[]
+): OverAskingResult => {
+  const meta = getCredentialMeta(configuration)
+  const sameFormat = providedAttestations.filter(({ format }) => format === configuration.format)
+  if (sameFormat.some((attestation) => isMetaCovered(meta, attestation.meta))) return { valid: true, issues: [] }
+
+  return {
+    valid: false,
+    issues: [
+      {
+        severity: 'error',
+        code: 'credential_not_registered',
+        path: ['credentials', index, sameFormat.length === 0 ? 'format' : 'meta'],
+        message:
+          sameFormat.length === 0
+            ? `Credential ${id} is a ${configuration.format} credential, and none of this format is registered`
+            : `Credential ${id} is a ${configuration.format} credential with meta ${JSON.stringify(meta)}, which no registered ${configuration.format} credential covers`,
+      },
+    ],
+  }
+}
+
+// Every registered property is in the offered `meta` and covered by it, and an offered array, such as
+// `vct_values`, only holds registered elements
+const isMetaCovered = (offered: unknown, registered: unknown): boolean => {
+  if (Array.isArray(registered)) {
+    return (
+      Array.isArray(offered) && offered.every((element) => registered.some((other) => deepEquality(element, other)))
+    )
+  }
+  if (isRecord(registered)) {
+    return (
+      isRecord(offered) &&
+      Object.entries(registered).every(([key, value]) => key in offered && isMetaCovered(offered[key], value))
+    )
+  }
+  return deepEquality(offered, registered)
+}
+
+const isRecord = (value: unknown): value is Record<string, unknown> =>
+  typeof value === 'object' && value !== null && !Array.isArray(value)
 
 // The DCQL `meta` of an offered credential
 const getCredentialMeta = (configuration: OpenId4VciCredentialConfigurationSupportedWithFormats) => {
