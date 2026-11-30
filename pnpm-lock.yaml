@@ -73,23 +73,23 @@ catalogs:
       specifier: ^0.6.0
       version: 0.6.0
     '@owf/eudi-access-certificate':
-      specifier: ^0.6.0
-      version: 0.6.0
+      specifier: ^0.8.0
+      version: 0.8.0
     '@owf/eudi-lote':
-      specifier: ^0.6.0
-      version: 0.6.0
+      specifier: ^0.8.0
+      version: 0.8.0
     '@owf/eudi-registration-certificate':
-      specifier: ^0.6.0
-      version: 0.6.0
+      specifier: ^0.8.0
+      version: 0.8.0
     '@owf/eudi-sca':
-      specifier: ^0.5.2
-      version: 0.5.2
+      specifier: ^0.8.0
+      version: 0.8.0
     '@owf/mdoc':
       specifier: ^0.9.1
       version: 0.9.1
     '@owf/x509':
-      specifier: ^0.7.0
-      version: 0.7.0
+      specifier: ^0.9.0
+      version: 0.9.0
     '@react-native-community/blur':
       specifier: ^4.4.1
       version: 4.4.1
@@ -637,19 +637,19 @@ importers:
         version: 0.7.1(react-native@0.88.1(patch_hash=fd46fd69a6299aa88fade9d8627bdca377c8a8e2d040380fc28100f993e0e275)(@babel/core@7.29.7)(@react-native/metro-config@0.88.1(@babel/core@7.29.7))(@types/react@19.3.3)(react@19.3.0))(react@19.3.0)
       '@owf/eudi-access-certificate':
         specifier: 'catalog:'
-        version: 0.6.0
+        version: 0.8.0
       '@owf/eudi-lote':
         specifier: 'catalog:'
-        version: 0.6.0
+        version: 0.8.0
       '@owf/eudi-registration-certificate':
         specifier: 'catalog:'
-        version: 0.6.0
+        version: 0.8.0
       '@owf/eudi-sca':
         specifier: 'catalog:'
-        version: 0.5.2
+        version: 0.8.0
       '@owf/x509':
         specifier: 'catalog:'
-        version: 0.7.0
+        version: 0.9.0
       '@shopify/react-native-skia':
         specifier: 'catalog:'
         version: 2.14.0(a6fb055517cfc760e412950b60034c9f)
@@ -1326,8 +1326,18 @@ packages:
     cpu: [arm64]
     os: [darwin]
 
+  '@cbor-extract/cbor-extract-darwin-arm64@2.2.3':
+    resolution: {integrity: sha512-qpUy9Yoisi6a7QHOVa+AlnqfN7eVstSRhpLwiLnwi6i3SNLkM5D2Z7MXl4LC5nUGA77mZEt479cPH3u8GD163Q==}
+    cpu: [arm64]
+    os: [darwin]
+
   '@cbor-extract/cbor-extract-darwin-x64@2.2.2':
     resolution: {integrity: sha512-32b1mgc+P61Js+KW9VZv/c+xRw5EfmOcPx990JbCBSkYJFY0l25VinvyyWfl+3KjibQmAcYwmyzKF9J4DyKP/Q==}
+    cpu: [x64]
+    os: [darwin]
+
+  '@cbor-extract/cbor-extract-darwin-x64@2.2.3':
+    resolution: {integrity: sha512-6bZbK7dyKn8BUNmG3UfzSnM4L/OzJ8xGAtBHYycprl+bgvtZmZoQC7CucWXuF/oHJP5skzqkqFr6BLSSGIkoWw==}
     cpu: [x64]
     os: [darwin]
 
@@ -1336,8 +1346,18 @@ packages:
     cpu: [arm64]
     os: [linux]
 
+  '@cbor-extract/cbor-extract-linux-arm64@2.2.3':
+    resolution: {integrity: sha512-QAuFuQkOw0cm4MNc+QwxH9aiMxmrczESnVEu33B8m2Du9fBuH/1AvJfmO8YajpeWLoHqt2iUG3d1/gIWAKY8IQ==}
+    cpu: [arm64]
+    os: [linux]
+
   '@cbor-extract/cbor-extract-linux-arm@2.2.2':
     resolution: {integrity: sha512-tNg0za41TpQfkhWjptD+0gSD2fggMiDCSacuIeELyb2xZhr7PrhPe5h66Jc67B/5dmpIhI2QOUtv4SBsricyYQ==}
+    cpu: [arm]
+    os: [linux]
+
+  '@cbor-extract/cbor-extract-linux-arm@2.2.3':
+    resolution: {integrity: sha512-joCovTc7uEYCL9XxdAJJpGIH7Vvc31Fi7vh3HnlY5zgkLSU/64WxYl5iUi/puE21qT3bmxMfOZEZUbnqVKeJTQ==}
     cpu: [arm]
     os: [linux]
 
@@ -1346,8 +1366,18 @@ packages:
     cpu: [x64]
     os: [linux]
 
+  '@cbor-extract/cbor-extract-linux-x64@2.2.3':
+    resolution: {integrity: sha512-IQMPVLulOvFv9Had7J1idJyfQzsFamDVdjH37qW7suHI7mgO4w1Oo3MisL7AjnWARxo0/ZmEEQ3i81WA7y34Ug==}
+    cpu: [x64]
+    os: [linux]
+
   '@cbor-extract/cbor-extract-win32-x64@2.2.2':
     resolution: {integrity: sha512-dI+9P7cfWxkTQ+oE+7Aa6onEn92PHgfWXZivjNheCRmTBDBf2fx6RyTi0cmgpYLnD1KLZK9ZYrMxaPZ4oiXhGA==}
+    cpu: [x64]
+    os: [win32]
+
+  '@cbor-extract/cbor-extract-win32-x64@2.2.3':
+    resolution: {integrity: sha512-fGFfq6F3l0GCoKOZeyjjm3q+NHO7jo8ILtQ93U3rYJOgG2BGLS/QmBdoFLNEsoWPjyxAS8svWhTyo73MTDawog==}
     cpu: [x64]
     os: [win32]
 
@@ -2279,14 +2309,23 @@ packages:
     cpu: [x64]
     os: [win32]
 
+  '@openid4vc/oauth2@0.11.0':
+    resolution: {integrity: sha512-5cCkdGkTMuB3AtVhlW187x9EcR6GsQPGoqGP+UpODJfSPsuvhwV8IW7APCsxtEA7EbDR7Abw20NASTAOB6otHg==}
+
   '@openid4vc/oauth2@0.8.2':
     resolution: {integrity: sha512-HFHm+nextkh6B5QUrHQFjCbbQMZL1wHo/mv3+g6zFB2CBnyJN+GkI5W6lQ206xBjGEk/DT5muxT3nF53PWWhxg==}
+
+  '@openid4vc/openid4vci@0.11.0':
+    resolution: {integrity: sha512-R2LsjkCMTw0VipD4Ki3Hgb5+NM6BpjNmu71iZ7JhcwbfKk5aTRykD6h1OaJ0sPpsq8bchaZsUltTSTv35rd+Ww==}
 
   '@openid4vc/openid4vci@0.8.2':
     resolution: {integrity: sha512-iu05PLSFE1Xx940mI/yt8dVUMlzGsrUu2eayStY3uYJN/2tPSrgsWVIbR7QM2wbKGf5oT0DP0wRI1xBwq9rVrw==}
 
   '@openid4vc/openid4vp@0.8.2':
     resolution: {integrity: sha512-VcN3QBxN1toVb9i5lkfz2uVbChfU5QLTSaBBJwY/sPsCCTNvnDMWGqYLi7csEEOtGmvN6A7xPWaSBFdC55lepA==}
+
+  '@openid4vc/utils@0.11.0':
+    resolution: {integrity: sha512-Qos9CbnYv5YrBsUYqpY/ehtTumwHSvgFwSvep5y952uXAZk7BBndLIUbgpFkHjOKwzHyA9eKqkUDkc+mNXLrMw==}
 
   '@openid4vc/utils@0.8.2':
     resolution: {integrity: sha512-yW53yZZlz3IfyDa4rwYVEMFiA2fHCxszJvcCsGbt7T4lHwX0SSADJsR5u5AhSzJ5A95AqMTHejixRFXlnuFQHA==}
@@ -2303,32 +2342,38 @@ packages:
   '@owf/cose@0.6.0':
     resolution: {integrity: sha512-DC+6m3msVyMWr4y10zxHbXRXM5EpxVin3RwXTPfsBhyDr+4GfdUz17N4a8Zd/qtYbitBaDu13vU48LrD8gfmRA==}
 
-  '@owf/crypto@0.6.0':
-    resolution: {integrity: sha512-lbUsMcUgYJEsefLzz+671ysxZb/eCZ0oRSkfH408h3L/ReP6CvlBM9lzw93J7646EqyqAzoX1HDW1OEylME5/g==}
+  '@owf/cose@0.9.0':
+    resolution: {integrity: sha512-6TBqVV+F69ImMHHn7jJCO/SmoQZjTxtCx4HotpLW5FGk3lrubbA7xVcTzwLn6M2mKorjeCGWedqzRLWFNQJKQQ==}
 
-  '@owf/crypto@0.7.0':
-    resolution: {integrity: sha512-dLsvOcXqYjeLvYcNwsvRYCg86zxuFgaySXLtIzpQT2aCYs1GYX9QPQrAmpMRU7+cUI2RMp47r53kj5E7mR1LYw==}
+  '@owf/crypto@0.9.0':
+    resolution: {integrity: sha512-JRff7En8vvwt0++9YVskJT31Y4lcsh+PbJK80E83izv1MuXkMWAYOU/G200myYrhPg3zTb4fT4lwZatfXXFeCA==}
 
-  '@owf/eudi-access-certificate@0.6.0':
-    resolution: {integrity: sha512-/Aw4f7GXIlN9aojXBumCEUx25sXyO9G21pv1Wb0cvCvSM1STi9sVAeVGlZuREEaAGtseRsRTxrgJORi3CJ4KXg==}
+  '@owf/eudi-access-certificate@0.8.0':
+    resolution: {integrity: sha512-356+6Dbi4lK6c/lQGvEJsqFGIgottMiD4S9Q7Ij4yPAFZxPDD/OtWNgZE+z/byXRr2o/mbk8Bf854y2mA80Rgg==}
 
-  '@owf/eudi-jades@0.6.0':
-    resolution: {integrity: sha512-EhB+q0YxdUDjiVXdPC+vfkmkzbeCgQO2LwULOLuaFqgM0LdLNNOtouPZxazWIspGaICpVgET2iNjqX88BxEPwQ==}
+  '@owf/eudi-jades@0.8.0':
+    resolution: {integrity: sha512-gQqdDkkhgZU32n3sFW5gDNpSdTBhis6X7Nnw4fgwoeOdH4AjF815iuT6/xCJqiB6mPerNTfw1IrN+Va/BzayWg==}
 
-  '@owf/eudi-lote@0.6.0':
-    resolution: {integrity: sha512-LUq/kgfPfXBT8OvBJofnxoaxBCy6s9CbmZs3XnF4UP+UqDZug5nSdKoFH8zpddThs1/CMYu3R3/nFkHHPviQSQ==}
+  '@owf/eudi-lote@0.8.0':
+    resolution: {integrity: sha512-aAPUaKbTm1v1+rp/dY1xG8jCzMyazBB7ZDEgUUskfyqriuXW9h2d16OcrNL7gcyjXvcW2zoUprCzK1XCJ+R8Rg==}
 
-  '@owf/eudi-registration-certificate@0.6.0':
-    resolution: {integrity: sha512-MgAVl9yLRyXvKnMC7Tzv/5/lEuzixD9mZtbsigcRXlU7dgzdxg6oNlzHXXcUSyB3GE+stZojYCXO1PGJzHpTBA==}
+  '@owf/eudi-registration-certificate@0.8.0':
+    resolution: {integrity: sha512-N0y+wNUVc2m4WqXW6UsLUg5Ml85TMRmft9rtP6IwKap1y+NreMEdyC7+kJGvnSl8d7mk3EXXjNZJZ6L1ttQTOQ==}
 
-  '@owf/eudi-sca@0.5.2':
-    resolution: {integrity: sha512-SRacfUZKvrBfG2JiYmH3Jm8pX3pfcDw7foZ6uN8nUJAgD6oZ59eZLNaKP0lTjEgisM5SQrUEqz1zMC/FrkE5yw==}
+  '@owf/eudi-sca@0.8.0':
+    resolution: {integrity: sha512-D0dSqkSkc6br9kubr7MLDt9ybCy0q5G0e8Y0swS58plfm5wbMD2dOX5Z+eeVPMepxq3gO/nN+NfbMv30aMHbzQ==}
 
   '@owf/identity-common@0.6.0':
     resolution: {integrity: sha512-ZWtjvU9nWKuOhxjNIEYM3jBAA3WY6xFZ5D/m22HZHhqETQtHOiH07EGLEOMstYT/rhkpzCdzR325XgLrV7vHBQ==}
 
-  '@owf/identity-common@0.7.0':
-    resolution: {integrity: sha512-CNRUzoPRx7V0+uMS6+5wMxuvqhlCxlRgTt8ul7ty31Jxy3JwPhcG0EPPdWjaYDpKji5FqoE0WftglS9AC8G4Ag==}
+  '@owf/identity-common@0.9.0':
+    resolution: {integrity: sha512-RDwGKF57dGpEwQrmQDw8iJbxDUkGGBtqhz/ae40ngm42ZkAnwkRP/0MH5ktdLkS8v0gQmciWStTOFbFYNm/UYw==}
+
+  '@owf/jose@0.9.0':
+    resolution: {integrity: sha512-oKmvskt3myK+sDAFGtwsQeyxiJQtO1LLreclG+NQfUbDf7uXwoMabTA4uLuVrtBeMQnrvTBaiPdQO4rC7dOXpQ==}
+
+  '@owf/mdoc@0.11.0':
+    resolution: {integrity: sha512-I0t8Ct3Y/DgIq8H6ksu1ELZgPKBvwaXsAmcMGEnzymKQ5wqrX01F/twCu4B5mU9M6P87qwXxSVsXztxKdgsK9g==}
 
   '@owf/mdoc@0.9.1':
     resolution: {integrity: sha512-cjBjQq35K0MmY/8TlMuDpoVDdom8U3cwt4K2K6vgmghUrIrg2ULHDQpHtsQKgxExLaukXY1Q6gLyUOtxEIV4Fw==}
@@ -2336,11 +2381,14 @@ packages:
   '@owf/token-status-list@0.6.0':
     resolution: {integrity: sha512-HWakmZYvaSEkuV43mknobAeSqoyEBurDQR1zo+poybifYDBPG0NqhKPtYy++CcY3uGytElIfh9TPaegRU35UqA==}
 
+  '@owf/token-status-list@0.9.0':
+    resolution: {integrity: sha512-rfdtFJQ03OtcXimk9sDfctNuHIDKV5akNHyLmf+UUv39TRdXxjF89hnfKpZ+33NnDBL3/4hA7vtlp/32EFXfZg==}
+
   '@owf/x509@0.6.0':
     resolution: {integrity: sha512-4lorYbeBuot/00xtPDcGHq7/zYkdCdr1Q5RwUqZlNtA6M1GZDdv0lADKkvCpy7o+5N4Yt3DUqmLEMpu2x7d1GA==}
 
-  '@owf/x509@0.7.0':
-    resolution: {integrity: sha512-d6ga6MQVme6/ZvcemoTLrlUb/HG4Dni1Tc2mNr25UUySW1ZtpAiRQ0JC0ps+W8q2yP8m0HrteiK0iZG09LTNvA==}
+  '@owf/x509@0.9.0':
+    resolution: {integrity: sha512-duKiHvxjN2y/gj3HDFctxx9JASG8OsXYnojwr2vkwCBgw7dcSPHIRwrEgeAakE0/zpxzIZasU983KVnBerLSDg==}
 
   '@oxc-project/types@0.137.0':
     resolution: {integrity: sha512-WT+Gb24i8hmvo85AIv2oEYouEXkRlKAlT9WaCa3TfLgNCN+GhrJOGZuIlMouAh38Qe4QOx26eUOVsq70qXrywA==}
@@ -2389,6 +2437,12 @@ packages:
     resolution: {integrity: sha512-jaU9OaCcbZUdyXx9hMETZB9xoNmxTGjOGFqd3cOwKFkpKnyKd9WxF3uqj4PvX4cyOMP9bSdHg5YyML2qtx/d/g==}
     engines: {node: '>=14'}
 
+  '@peculiar/asn1-schema@3.1.0':
+    resolution: {integrity: sha512-YYlOD0XlKWKuSw9SwN1IiD6qQ4mFd4zOzDd+8u1yJhTdIuy30vTjjbEInoAKj+xzRfjNHluSxXnJSyzFMqrtaQ==}
+    engines: {node: ^20.19.0 || >=22.12.0}
+    peerDependencies:
+      asn1js: ^4.0.0
+
   '@peculiar/asn1-x509-attr@2.11.1':
     resolution: {integrity: sha512-n7RKFrbTzt8pGBlZ90kmKEn1qsLTTyw7lrvHMK0xsA42kQugPk/GXYpNbEcl7DkkdVsU/one5UX7KQPfxLj8vQ==}
     engines: {node: '>=14'}
@@ -2401,13 +2455,32 @@ packages:
     resolution: {integrity: sha512-s/MKDklY1EZL5TNVkIIWJ9OauJGGtTlrH+VhwUY5GT/L2IPih0ihtZ3nzUumm6bxagwq4HjM+MJQDWmg2uqxlQ==}
     engines: {node: '>=14'}
 
+  '@peculiar/asn1-x509-qualified-etsi@3.1.0':
+    resolution: {integrity: sha512-WIRUa2RLTgGi7MHWqMYiKdCdz2pthwPaW9GqKHSF085jNUUgbgOITiItJThq/EhfIQ0jvADHfhOHlcuEMB/gTg==}
+    engines: {node: ^20.19.0 || >=22.12.0}
+    peerDependencies:
+      '@peculiar/asn1-schema': ^3.1.0
+
   '@peculiar/asn1-x509-qualified@2.11.1':
     resolution: {integrity: sha512-8h/M3Gv75aKxMixxoeeS4j1YfEGqi7qzKD+nky0LzP1kXbYtD/JJWiH8zzO0pAnuMX0Fg/zaRonzTopS5nXJ9w==}
     engines: {node: '>=14'}
 
+  '@peculiar/asn1-x509-qualified@3.1.0':
+    resolution: {integrity: sha512-i39tULSsYeMu/NGPshJN42+kkLNLpG9MZnqSu8lrLv7GGQ9/zG0BI8Lv/nsc9K9Desm/+mBSmN/qvD6v90koVw==}
+    engines: {node: ^20.19.0 || >=22.12.0}
+    peerDependencies:
+      '@peculiar/asn1-schema': ^3.1.0
+
   '@peculiar/asn1-x509@2.11.1':
     resolution: {integrity: sha512-SXU4/X6B3FquqQAN6ARI0bFDUV7+L1WlvPEPMKzEMkstd2D7UyM0r93fv241+OjdhqAKYGx5MvV3gzZMAp0APA==}
     engines: {node: '>=14'}
+
+  '@peculiar/asn1-x509@3.1.0':
+    resolution: {integrity: sha512-GLdK/4Xrn1OKdvYVjIyq37dDFAM/g/InnPFgBFP0SUleSyrKHXPzu0ZSJcxWPjfYnukW8EirPlPwb3Ek4E0uTA==}
+    engines: {node: ^20.19.0 || >=22.12.0}
+    peerDependencies:
+      '@peculiar/asn1-schema': ^3.1.0
+      asn1js: ^4.0.0
 
   '@peculiar/json-schema@1.1.12':
     resolution: {integrity: sha512-coUfuoMeIB7B8/NMekxaDzLhaYmp0HZNPEjYRm9goRou8UZIC3z21s0sL9AWoCw4EG876QyO3kYrc61WNF9B/w==}
@@ -2786,6 +2859,9 @@ packages:
 
   '@sd-jwt/core@0.23.2':
     resolution: {integrity: sha512-E1v/lt9K9RsQAesCDqEl7mLe0cVIDiVjlwLb6zZ6KE4iEL5bR1GeW8LO7XgRCFBEdGnpfBjt7QFna6UqD6PzfQ==}
+
+  '@sd-jwt/core@0.25.1':
+    resolution: {integrity: sha512-ko6P5MUZTOuxClj2v4gcWYQNBV5xfrjQ/OnQMx9/t64YxCjWJ/5eZ3nVrAOJyFddHu0BsVijvKO5j75IdnjLqg==}
 
   '@sd-jwt/decode@0.15.0':
     resolution: {integrity: sha512-c9PX4/Cnl1G0pSUXU236lkDx1AzkbgGKFnevBaVIPX8WlJl0nII345uDW/KWCV4rs5Ci8j4ZviWVOJm8TCt2fg==}
@@ -3700,8 +3776,8 @@ packages:
     resolution: {integrity: sha512-HWYi1THkOqguCiO+vwj09ZkQFD2kKEsejYHAYCtX0D80WVdoDnvRc9IukXX/jeb0T9NRWJnRtqwdbHltnFjwXA==}
     engines: {node: '>=12.0.0'}
 
-  asn1js@4.0.0:
-    resolution: {integrity: sha512-81NlooYbXCbBWL2+p1/ivGyT4AR2+bnfKYlPq/3rCoIPJSuLbdS8G70XYt561wOJnbaYfBS2HQDMENaX5hM2vA==}
+  asn1js@4.1.0:
+    resolution: {integrity: sha512-kcL7adqQpfp+n+18Hh43X5bmN97JSULs26OpJSycfQA6pWXxxPUgMZc+SqfmB3im32zno+u2qxCd7fTJxVai+A==}
     engines: {node: ^20.19.0 || >=22.12.0}
 
   ast-kit@3.0.0:
@@ -3894,8 +3970,15 @@ packages:
     resolution: {integrity: sha512-hlSxxI9XO2yQfe9g6msd3g4xCfDqK5T5P0fRMLuaLHhxn4ViPrm+a+MUfhrvH2W962RGxcBwEGzLQyjbDG1gng==}
     hasBin: true
 
+  cbor-extract@2.2.3:
+    resolution: {integrity: sha512-zTOCEYwiQDChj5DV/sUqccv3jhdZqbhymztwcrW2LncIG2fPPkb1ceK5rmr0bdtxzJCXoWzZ95shA+uaSH8cKw==}
+    hasBin: true
+
   cbor-x@1.6.6:
     resolution: {integrity: sha512-8QiD9PGOxyQHo7s2pzwTBH6lTjqekxPdl9Aq6fXvZgCuCJHOht1puDEA/fTr6mciB76c+M+Gi0qT2i1a4pm4Wg==}
+
+  cbor-x@1.6.9:
+    resolution: {integrity: sha512-TCT9XHLb4iPGQ99fpQjcTRncbus6cXHvSD/RY+bPrDACBCJKiQLmAM6r7/BgQcI5i+8h4gwp4vjfb6S6T8bPGw==}
 
   chalk@2.4.2:
     resolution: {integrity: sha512-Mti+f9lpJNcwF4tWV8/OrTTtF1gZi+f8FqlyAdouralcFWFQWF2+NgCHShjkCb+IFBLq9buZwE1xckQU4peSuQ==}
@@ -4096,6 +4179,9 @@ packages:
 
   dcql@4.0.0:
     resolution: {integrity: sha512-GfInd9DqzwU9t6Nf2VkFjlwust0qexwuPlUdbm5LlocEwym/Xip/LBacChbIPwxWnsGHWw3YhCaY1JopefSb6g==}
+
+  dcql@5.0.1:
+    resolution: {integrity: sha512-Q2NNzl2TcnhrxOUM3a1TQ6X2oDhVe8z8CADc5jWvOgx8tlvvXhIzfqFthVY9PUqLlz1lO7V/OE2eMTqRibCaCQ==}
 
   debug@2.6.9:
     resolution: {integrity: sha512-bC7ElrdJaJnPbAP+1EotYvqZsb3ecl5wi6Bfi6BJTUcNowp6cvspg0jXznRTKDjm/E7AdgFBVeAPVMNcKGsHMA==}
@@ -5692,6 +5778,9 @@ packages:
 
   pako@3.0.2:
     resolution: {integrity: sha512-uBv6IT2aT1A78iU6dpNEbf6+CyhlV/6g9JlJs9kpgjFGFhruIICVRysF/W0SLzXg5+hCl+KroH7e4YUyfEmgLg==}
+
+  pako@3.0.3:
+    resolution: {integrity: sha512-tmrebBBYI5FOw8QICGwJNqE8fotC8R+gwcxOvoFNv+GKehOI6Lc6YBolNcQNnC4v96l1wt7rh102ifD4kVeZAQ==}
 
   parent-module@1.0.1:
     resolution: {integrity: sha512-GQ2EWRpQV8/o+Aw8YqtfZZPfNRWZYkbidE9k5rpl/hC3vtHHBfGm2Ifi6qWV+coDGkrUKZAxE3Lot5kcsRlh+g==}
@@ -7518,19 +7607,37 @@ snapshots:
   '@cbor-extract/cbor-extract-darwin-arm64@2.2.2':
     optional: true
 
+  '@cbor-extract/cbor-extract-darwin-arm64@2.2.3':
+    optional: true
+
   '@cbor-extract/cbor-extract-darwin-x64@2.2.2':
+    optional: true
+
+  '@cbor-extract/cbor-extract-darwin-x64@2.2.3':
     optional: true
 
   '@cbor-extract/cbor-extract-linux-arm64@2.2.2':
     optional: true
 
+  '@cbor-extract/cbor-extract-linux-arm64@2.2.3':
+    optional: true
+
   '@cbor-extract/cbor-extract-linux-arm@2.2.2':
+    optional: true
+
+  '@cbor-extract/cbor-extract-linux-arm@2.2.3':
     optional: true
 
   '@cbor-extract/cbor-extract-linux-x64@2.2.2':
     optional: true
 
+  '@cbor-extract/cbor-extract-linux-x64@2.2.3':
+    optional: true
+
   '@cbor-extract/cbor-extract-win32-x64@2.2.2':
+    optional: true
+
+  '@cbor-extract/cbor-extract-win32-x64@2.2.3':
     optional: true
 
   '@changesets/apply-release-plan@8.2.0':
@@ -8781,9 +8888,24 @@ snapshots:
   '@noxcturnal/noxcturnal-win32-x64-msvc@0.1.14':
     optional: true
 
+  '@openid4vc/oauth2@0.11.0':
+    dependencies:
+      '@openid4vc/utils': 0.11.0
+      '@owf/identity-common': 0.9.0
+      '@owf/jose': 0.9.0
+      zod: 4.6.7
+
   '@openid4vc/oauth2@0.8.2(patch_hash=8b7742360249eabf4513cdfbb4eaa2cc03a2c34d15934178eef01379d8f2cda7)':
     dependencies:
       '@openid4vc/utils': 0.8.2
+      zod: 4.6.7
+
+  '@openid4vc/openid4vci@0.11.0':
+    dependencies:
+      '@openid4vc/oauth2': 0.11.0
+      '@openid4vc/utils': 0.11.0
+      '@owf/identity-common': 0.9.0
+      '@owf/jose': 0.9.0
       zod: 4.6.7
 
   '@openid4vc/openid4vci@0.8.2':
@@ -8796,6 +8918,11 @@ snapshots:
     dependencies:
       '@openid4vc/oauth2': 0.8.2(patch_hash=8b7742360249eabf4513cdfbb4eaa2cc03a2c34d15934178eef01379d8f2cda7)
       '@openid4vc/utils': 0.8.2
+      zod: 4.6.7
+
+  '@openid4vc/utils@0.11.0':
+    dependencies:
+      '@owf/identity-common': 0.9.0
       zod: 4.6.7
 
   '@openid4vc/utils@0.8.2':
@@ -8822,52 +8949,73 @@ snapshots:
       zod: 4.6.7
       zod-validation-error: 5.0.0(zod@4.6.7)
 
-  '@owf/crypto@0.6.0':
+  '@owf/cose@0.9.0':
+    dependencies:
+      '@owf/identity-common': 0.9.0
+      cbor-x: 1.6.9
+      zod: 4.6.7
+
+  '@owf/crypto@0.9.0':
     dependencies:
       '@noble/hashes': 2.4.0
-      '@owf/identity-common': 0.6.0
+      '@owf/identity-common': 0.9.0
 
-  '@owf/crypto@0.7.0':
+  '@owf/eudi-access-certificate@0.8.0':
     dependencies:
-      '@noble/hashes': 2.4.0
-      '@owf/identity-common': 0.7.0
+      '@owf/identity-common': 0.9.0
+      '@owf/x509': 0.9.0
 
-  '@owf/eudi-access-certificate@0.6.0':
+  '@owf/eudi-jades@0.8.0':
     dependencies:
-      '@owf/identity-common': 0.7.0
-      '@owf/x509': 0.7.0
-
-  '@owf/eudi-jades@0.6.0':
-    dependencies:
-      '@owf/crypto': 0.7.0
-      '@owf/identity-common': 0.7.0
+      '@owf/crypto': 0.9.0
+      '@owf/identity-common': 0.9.0
+      '@owf/jose': 0.9.0
       zod: 4.6.7
 
-  '@owf/eudi-lote@0.6.0':
+  '@owf/eudi-lote@0.8.0':
     dependencies:
-      '@owf/crypto': 0.7.0
-      '@owf/identity-common': 0.7.0
+      '@owf/crypto': 0.9.0
+      '@owf/identity-common': 0.9.0
       zod: 4.6.7
 
-  '@owf/eudi-registration-certificate@0.6.0':
+  '@owf/eudi-registration-certificate@0.8.0':
     dependencies:
-      '@owf/crypto': 0.7.0
-      '@owf/eudi-jades': 0.6.0
-      '@owf/identity-common': 0.7.0
+      '@owf/cose': 0.9.0
+      '@owf/crypto': 0.9.0
+      '@owf/eudi-jades': 0.8.0
+      '@owf/identity-common': 0.9.0
+      '@owf/jose': 0.9.0
+      '@owf/token-status-list': 0.9.0
+      dcql: 5.0.1
       zod: 4.6.7
 
-  '@owf/eudi-sca@0.5.2':
+  '@owf/eudi-sca@0.8.0':
     dependencies:
-      '@openid4vc/openid4vci': 0.8.2
-      '@owf/crypto': 0.6.0
-      '@owf/identity-common': 0.6.0
-      '@owf/mdoc': 0.9.1
-      '@sd-jwt/core': 0.23.2
+      '@openid4vc/openid4vci': 0.11.0
+      '@owf/crypto': 0.9.0
+      '@owf/identity-common': 0.9.0
+      '@owf/mdoc': 0.11.0
+      '@sd-jwt/core': 0.25.1
       zod: 4.6.7
 
   '@owf/identity-common@0.6.0': {}
 
-  '@owf/identity-common@0.7.0': {}
+  '@owf/identity-common@0.9.0':
+    dependencies:
+      zod: 4.6.7
+
+  '@owf/jose@0.9.0':
+    dependencies:
+      '@owf/identity-common': 0.9.0
+      zod: 4.6.7
+
+  '@owf/mdoc@0.11.0':
+    dependencies:
+      '@owf/cose': 0.9.0
+      '@owf/identity-common': 0.9.0
+      '@owf/token-status-list': 0.9.0
+      '@owf/x509': 0.9.0
+      zod: 4.6.7
 
   '@owf/mdoc@0.9.1':
     dependencies:
@@ -8885,6 +9033,15 @@ snapshots:
       pako: 3.0.2
       zod: 4.6.7
 
+  '@owf/token-status-list@0.9.0':
+    dependencies:
+      '@owf/cose': 0.9.0
+      '@owf/identity-common': 0.9.0
+      '@owf/jose': 0.9.0
+      cbor-x: 1.6.9
+      pako: 3.0.3
+      zod: 4.6.7
+
   '@owf/x509@0.6.0':
     dependencies:
       '@owf/identity-common': 0.6.0
@@ -8894,14 +9051,14 @@ snapshots:
       '@peculiar/asn1-x509-qualified-etsi': 2.11.1
       asn1js: 3.1.0
 
-  '@owf/x509@0.7.0':
+  '@owf/x509@0.9.0':
     dependencies:
-      '@owf/identity-common': 0.7.0
-      '@peculiar/asn1-schema': 2.11.1
-      '@peculiar/asn1-x509': 2.11.1
-      '@peculiar/asn1-x509-qualified': 2.11.1
-      '@peculiar/asn1-x509-qualified-etsi': 2.11.1
-      asn1js: 4.0.0
+      '@owf/identity-common': 0.9.0
+      '@peculiar/asn1-schema': 3.1.0(asn1js@4.1.0)
+      '@peculiar/asn1-x509': 3.1.0(@peculiar/asn1-schema@3.1.0(asn1js@4.1.0))(asn1js@4.1.0)
+      '@peculiar/asn1-x509-qualified': 3.1.0(@peculiar/asn1-schema@3.1.0(asn1js@4.1.0))(asn1js@4.1.0)
+      '@peculiar/asn1-x509-qualified-etsi': 3.1.0(@peculiar/asn1-schema@3.1.0(asn1js@4.1.0))
+      asn1js: 4.1.0
 
   '@oxc-project/types@0.137.0': {}
 
@@ -8985,6 +9142,11 @@ snapshots:
       asn1js: 3.1.0
       tslib: 2.8.1
 
+  '@peculiar/asn1-schema@3.1.0(asn1js@4.1.0)':
+    dependencies:
+      '@peculiar/utils': 4.1.0
+      asn1js: 4.1.0
+
   '@peculiar/asn1-x509-attr@2.11.1':
     dependencies:
       '@peculiar/asn1-schema': 2.11.1
@@ -9006,6 +9168,10 @@ snapshots:
       asn1js: 3.1.0
       tslib: 2.8.1
 
+  '@peculiar/asn1-x509-qualified-etsi@3.1.0(@peculiar/asn1-schema@3.1.0(asn1js@4.1.0))':
+    dependencies:
+      '@peculiar/asn1-schema': 3.1.0(asn1js@4.1.0)
+
   '@peculiar/asn1-x509-qualified@2.11.1':
     dependencies:
       '@peculiar/asn1-schema': 2.11.1
@@ -9013,12 +9179,25 @@ snapshots:
       asn1js: 3.1.0
       tslib: 2.8.1
 
+  '@peculiar/asn1-x509-qualified@3.1.0(@peculiar/asn1-schema@3.1.0(asn1js@4.1.0))(asn1js@4.1.0)':
+    dependencies:
+      '@peculiar/asn1-schema': 3.1.0(asn1js@4.1.0)
+      '@peculiar/asn1-x509': 3.1.0(@peculiar/asn1-schema@3.1.0(asn1js@4.1.0))(asn1js@4.1.0)
+    transitivePeerDependencies:
+      - asn1js
+
   '@peculiar/asn1-x509@2.11.1':
     dependencies:
       '@peculiar/asn1-schema': 2.11.1
       '@peculiar/utils': 2.0.3
       asn1js: 3.1.0
       tslib: 2.8.1
+
+  '@peculiar/asn1-x509@3.1.0(@peculiar/asn1-schema@3.1.0(asn1js@4.1.0))(asn1js@4.1.0)':
+    dependencies:
+      '@peculiar/asn1-schema': 3.1.0(asn1js@4.1.0)
+      '@peculiar/utils': 4.1.0
+      asn1js: 4.1.0
 
   '@peculiar/json-schema@1.1.12':
     dependencies:
@@ -9383,6 +9562,10 @@ snapshots:
   '@sd-jwt/core@0.23.2':
     dependencies:
       '@owf/identity-common': 0.6.0
+
+  '@sd-jwt/core@0.25.1':
+    dependencies:
+      '@owf/identity-common': 0.9.0
 
   '@sd-jwt/decode@0.15.0':
     dependencies:
@@ -11644,7 +11827,7 @@ snapshots:
       pvutils: 1.2.0
       tslib: 2.8.1
 
-  asn1js@4.0.0:
+  asn1js@4.1.0:
     dependencies:
       '@peculiar/utils': 4.1.0
 
@@ -11902,9 +12085,25 @@ snapshots:
       '@cbor-extract/cbor-extract-win32-x64': 2.2.2
     optional: true
 
+  cbor-extract@2.2.3:
+    dependencies:
+      node-gyp-build-optional-packages: 5.1.1
+    optionalDependencies:
+      '@cbor-extract/cbor-extract-darwin-arm64': 2.2.3
+      '@cbor-extract/cbor-extract-darwin-x64': 2.2.3
+      '@cbor-extract/cbor-extract-linux-arm': 2.2.3
+      '@cbor-extract/cbor-extract-linux-arm64': 2.2.3
+      '@cbor-extract/cbor-extract-linux-x64': 2.2.3
+      '@cbor-extract/cbor-extract-win32-x64': 2.2.3
+    optional: true
+
   cbor-x@1.6.6:
     optionalDependencies:
       cbor-extract: 2.2.2
+
+  cbor-x@1.6.9:
+    optionalDependencies:
+      cbor-extract: 2.2.3
 
   chalk@2.4.2:
     dependencies:
@@ -12119,6 +12318,11 @@ snapshots:
       valibot: 1.5.0(typescript@6.0.3)
     transitivePeerDependencies:
       - typescript
+
+  dcql@5.0.1:
+    dependencies:
+      '@owf/identity-common': 0.9.0
+      zod: 4.6.7
 
   debug@2.6.9:
     dependencies:
@@ -13870,6 +14074,8 @@ snapshots:
   package-manager-detector@1.8.0: {}
 
   pako@3.0.2: {}
+
+  pako@3.0.3: {}
 
   parent-module@1.0.1:
     dependencies:

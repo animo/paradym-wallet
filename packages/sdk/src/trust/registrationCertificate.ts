@@ -1,4 +1,4 @@
-import { type AgentContext, JwsService, TypedArrayEncoder } from '@credo-ts/core'
+import { type AgentContext, deepEquality, JwsService, TypedArrayEncoder } from '@credo-ts/core'
 import type {
   OpenId4VciCredentialConfigurationSupportedWithFormats,
   OpenId4VciResolvedCredentialOffer,
@@ -11,10 +11,11 @@ import {
 } from '@owf/eudi-access-certificate'
 import {
   checkOverAsking,
-  decodeWRPRC,
+  decodeRegistrationCertificateJwt,
   hasAttestationProviderEntitlement,
   type OverAskingResult,
-  type WRPRCPayload,
+  type ProvidedAttestation,
+  type RegistrationCertificatePayload,
 } from '@owf/eudi-registration-certificate'
 import { getLocale } from '../config/locale'
 import { findDisplayByLocale } from '../format/attributes'
@@ -40,7 +41,7 @@ export type PartyRegistration = {
 const getHttpsUrl = (url: string | undefined) => (url?.startsWith('https://') ? url : undefined)
 
 export const getPartyRegistration = (
-  registrationCertificate: WRPRCPayload | undefined,
+  registrationCertificate: RegistrationCertificatePayload | undefined,
   accessCertificateContact: AccessCertificateContact
 ): PartyRegistration => {
   // ETSI TS 119 411-8 GEN-6.6.1-07: the access certificate has a support contact too
@@ -74,7 +75,7 @@ export const checkRequestForOverAsking = async (
   trustedLists: TrustedListConfiguration[],
   resolvedAuthorizationRequest: OpenId4VpResolvedAuthorizationRequest,
   accessCertificate: string
-): Promise<{ overAsking?: OverAskingResult; registrationCertificate?: WRPRCPayload }> => {
+): Promise<{ overAsking?: OverAskingResult; registrationCertificate?: RegistrationCertificatePayload }> => {
   if (trustedLists.length === 0) return {}
 
   const { verifier_info, dcql_query } = resolvedAuthorizationRequest.authorizationRequestPayload
@@ -118,7 +119,7 @@ export const checkOfferForRegistration = async (
   trustedLists: TrustedListConfiguration[],
   resolvedCredentialOffer: OpenId4VciResolvedCredentialOffer,
   accessCertificate: string
-): Promise<{ issuerRegistration?: OverAskingResult; registrationCertificate?: WRPRCPayload }> => {
+): Promise<{ issuerRegistration?: OverAskingResult; registrationCertificate?: RegistrationCertificatePayload }> => {
   if (trustedLists.length === 0) return {}
 
   // ETSI TS 119 472-3 ISS-MDATA-REG_CERT-4.2.3-02 and 4.2.3-05, from the signed metadata only
@@ -154,9 +155,10 @@ export const checkOfferForRegistration = async (
     const relevantPayloads = registrationCertificates.flatMap((registrationCertificate, i) =>
       isRelevant(registrationCertificate, id) ? [payloads[i]] : []
     )
-    // `provides_attestations` registers credentials as DCQL does, so the offered credential is checked as a query for it
-    const result = checkOverAsking(
-      { credentials: [{ id, format: configuration.format, meta: getCredentialMeta(configuration) }] },
+    const result = checkProvidedAttestations(
+      id,
+      index,
+      configuration,
       relevantPayloads.flatMap((payload) =>
         payload && hasAttestationProviderEntitlement(payload.entitlements) ? (payload.provides_attestations ?? []) : []
       )
@@ -164,10 +166,7 @@ export const checkOfferForRegistration = async (
 
     // A registration certificate that couldn't be verified may be from a provider on a list the wallet couldn't load
     if (!result.valid && !providers.isEveryListLoaded && relevantPayloads.some((payload) => !payload)) return undefined
-    return {
-      valid: result.valid,
-      issues: result.issues.map((issue) => ({ ...issue, path: ['credentials', index, ...issue.path.slice(2)] })),
-    }
+    return result
   })
 
   // Each registration certificate is of the same issuer, as it is bound to the same access certificate
@@ -183,6 +182,59 @@ export const checkOfferForRegistration = async (
     registrationCertificate,
   }
 }
+
+/**
+ *
+ * Whether `provides_attestations` registers an offered credential: one of the same format whose `meta` the
+ * offered credential stays within, as `checkOverAsking` matches a requested credential. Not `checkOverAsking`
+ * itself, as it validates a DCQL query, whose ids can't have the dots of many credential configuration ids.
+ *
+ */
+export const checkProvidedAttestations = (
+  id: string,
+  index: number,
+  configuration: OpenId4VciCredentialConfigurationSupportedWithFormats,
+  providedAttestations: ProvidedAttestation[]
+): OverAskingResult => {
+  const meta = getCredentialMeta(configuration)
+  const sameFormat = providedAttestations.filter(({ format }) => format === configuration.format)
+  if (sameFormat.some((attestation) => isMetaCovered(meta, attestation.meta))) return { valid: true, issues: [] }
+
+  return {
+    valid: false,
+    issues: [
+      {
+        severity: 'error',
+        code: 'credential_not_registered',
+        path: ['credentials', index, sameFormat.length === 0 ? 'format' : 'meta'],
+        message:
+          sameFormat.length === 0
+            ? `Credential ${id} is a ${configuration.format} credential, and none of this format is registered`
+            : `Credential ${id} is a ${configuration.format} credential with meta ${JSON.stringify(meta)}, which no registered ${configuration.format} credential covers`,
+      },
+    ],
+  }
+}
+
+// Every registered property is in the offered `meta` and covered by it, and an offered array, such as
+// `vct_values`, only holds registered elements
+const isMetaCovered = (offered: unknown, registered: unknown): boolean => {
+  if (Array.isArray(registered)) {
+    return (
+      Array.isArray(offered) && offered.every((element) => registered.some((other) => deepEquality(element, other)))
+    )
+  }
+  if (isRecord(registered)) {
+    return (
+      isRecord(offered) &&
+      Object.entries(registered).every(([key, value]) => key in offered && isMetaCovered(offered[key], value))
+    )
+  }
+  return deepEquality(offered, registered)
+}
+
+const isRecord = (value: unknown): value is Record<string, unknown> =>
+  typeof value === 'object' && value !== null && !Array.isArray(value)
 
 // The DCQL `meta` of an offered credential
 const getCredentialMeta = (configuration: OpenId4VciCredentialConfigurationSupportedWithFormats) => {
@@ -225,7 +277,7 @@ const verifyRegistrationCertificate = async (
   trustedCertificates: string[],
   accessCertificate: string,
   data: string
-): Promise<WRPRCPayload | undefined> => {
+): Promise<RegistrationCertificatePayload | undefined> => {
   try {
     if (trustedCertificates.length === 0) throw new Error('No registration certificate providers are loaded')
 
@@ -244,7 +296,7 @@ const verifyRegistrationCertificate = async (
     if (!accessCertificateSub) throw new Error('The access certificate has no semantic identifier')
 
     // Checks it follows ETSI TS 119 475 and is bound to the access certificate
-    const { payload } = decodeWRPRC(jws, accessCertificateSub)
+    const { payload } = decodeRegistrationCertificateJwt(jws, accessCertificateSub)
     if (payload.exp !== undefined && payload.exp * 1000 <= Date.now()) {
       throw new Error('The registration certificate has expired')
     }
