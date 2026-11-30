@@ -63,12 +63,12 @@ export const paradymWalletSdkOptions: SetupParadymWalletSdkOptions = {
     getTrustedCertificatesForVerification: (_agentContext, { certificateChain, verification }) => {
       // Whether the issuer is trusted is decided by the trust mechanisms, so an untrusted issuer resolves as untrusted
       if (verification.type === 'credential' || verification.type === 'openId4VciCredentialIssuerMetadata') {
-        return [certificateChain[certificateChain.length - 1].toString('pem')]
+        return [certificateChain[certificateChain.length - 1]]
       }
 
       // Allow any actor for auth requests for now
       if (verification.type === 'oauth2SecuredAuthorizationRequest') {
-        return [certificateChain[certificateChain.length - 1].toString('pem')]
+        return [certificateChain[certificateChain.length - 1]]
       }
 
       return undefined
@@ -88,7 +88,7 @@ export const paradymWalletSdkOptions: SetupParadymWalletSdkOptions = {
     const leafCertificate = signer.certificateChain[0]
     if (!leafCertificate) return undefined
 
-    return { trustedIssuers: [{ method: 'x509', issuance: [leafCertificate.toString('pem')] }] }
+    return { trustedIssuers: [{ method: 'x509', issuance: [leafCertificate] }] }
   },
   trustMechanisms: [
     {

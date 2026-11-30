@@ -6,7 +6,8 @@ import {
   JsonEncoder,
   JwsService,
   X509Api,
-  X509Certificate,
+  type X509Certificate,
+  X509Service,
 } from '@credo-ts/core'
 import {
   type AccessCertificateContact,
@@ -239,9 +240,8 @@ export const findTrustedListEntities = async (
 > => {
   if (trustedListConfigurations.length === 0 || certificateChain.length === 0) return undefined
 
-  const encodedChain = certificateChain.map((certificate) =>
-    typeof certificate === 'string' ? certificate : certificate.toString('base64')
-  )
+  const encodedLeaf =
+    typeof certificateChain[0] === 'string' ? certificateChain[0] : certificateChain[0].toString('base64')
   const loadedLists = await Promise.all(
     trustedListConfigurations.map((config) => getTrustedList(agentContext, config, 'accessCertificate'))
   )
@@ -252,7 +252,7 @@ export const findTrustedListEntities = async (
     const chain = await agentContext.dependencyManager
       .resolve(X509Api)
       .validateCertificateChain({
-        certificateChain: encodedChain,
+        certificateChain,
         trustedCertificates: trustedList.providers.flatMap(({ certificates }) => certificates),
       })
       .catch(() => undefined)
@@ -260,11 +260,13 @@ export const findTrustedListEntities = async (
 
     // The validated chain starts at the trusted certificate
     const provider = trustedList.providers.find(({ certificates }) =>
-      certificates.some((certificate) => X509Certificate.fromEncodedCertificate(certificate).equal(chain[0]))
+      certificates.some((certificate) =>
+        X509Service.parseCertificate(agentContext, { encodedCertificate: certificate }).equal(chain[0])
+      )
     )
     if (!provider) continue
 
-    const accessCertificate = parseAccessCertificate(encodedChain[0])
+    const accessCertificate = parseAccessCertificate(encodedLeaf)
     const { issues } = validateAccessCertificate(accessCertificate, { now: false })
     if (issues.length > 0) {
       agentContext.config.logger.warn('The access certificate does not follow ETSI TS 119 411-8', { issues })
