@@ -231,6 +231,9 @@ catalogs:
     react-native-edge-to-edge:
       specifier: ^1.8.2
       version: 1.8.2
+    react-native-fs:
+      specifier: npm:@dr.pogodin/react-native-fs@~2.40.4
+      version: 2.40.4
     react-native-gesture-handler:
       specifier: ~3.3.0
       version: 3.3.0
@@ -287,7 +290,6 @@ catalogs:
       version: 6.0.3
 
 overrides:
-  react-native-fs: npm:@dr.pogodin/react-native-fs@~2.40.4
   react: 19.3.0
   react-dom: 19.3.0
   react-native: 0.88.1
@@ -685,7 +687,7 @@ importers:
         specifier: 0.88.1
         version: 0.88.1(patch_hash=fd46fd69a6299aa88fade9d8627bdca377c8a8e2d040380fc28100f993e0e275)(@babel/core@7.29.7)(@react-native/metro-config@0.88.1(@babel/core@7.29.7))(@types/react@19.3.0)(react@19.3.0)
       react-native-fs:
-        specifier: npm:@dr.pogodin/react-native-fs@~2.40.4
+        specifier: 'catalog:'
         version: '@dr.pogodin/react-native-fs@2.40.4(react-native@0.88.1(patch_hash=fd46fd69a6299aa88fade9d8627bdca377c8a8e2d040380fc28100f993e0e275)(@babel/core@7.29.7)(@react-native/metro-config@0.88.1(@babel/core@7.29.7))(@types/react@19.3.0)(react@19.3.0))(react@19.3.0)'
       react-native-get-random-values:
         specifier: 'catalog:'
