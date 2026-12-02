@@ -21,6 +21,10 @@ overrides:
   # which has no 0.8 release yet. Its last 0.8 alpha pins an older @credo-ts/core, so use the catalog one.
   # Remove once credo-ts-ext publishes a 0.8-line @credo-ts/cheqd.
   '@credo-ts/cheqd@0.8.0-alpha-20261125111052>@credo-ts/core': 'catalog:'
+  # Security fix (tar, https://github.com/animo/paradym-wallet/security/dependabot/281): askar-shared and anoncreds-shared
+  # pin tar 7 in all releases. They only call tar.extract({ file, cwd, strip }), which works the same in tar 8.
+  '@openwallet-foundation/askar-shared@0.7.1>tar': ^8.0.0
+  '@hyperledger/anoncreds-shared@0.6.0>tar': ^8.0.0
 
 patchedDependencies:
   # Patches required for DC API
