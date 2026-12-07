@@ -1,5 +1,5 @@
 import type { AgentType } from './agent'
-import { cancelMessages, notEnabledMessages } from './error/biometrics'
+import { cancelCodes, cancelMessages, notEnabledCodes, notEnabledMessages } from './error/biometrics'
 
 export class ParadymWalletSdkError extends Error {
   constructor(message: string = new.target.name) {
@@ -74,6 +74,7 @@ export class ParadymWalletBiometricAuthenticationCancelledError extends ParadymW
       error instanceof Error &&
       // `UserAuthenticationCanceledError` from @animo-id/expo-secure-environment, matched by name so the SDK doesn't import it
       (error.name === 'UserAuthenticationCanceledError' ||
+        ('code' in error && cancelCodes.includes(error.code as string)) ||
         cancelMessages.some((m) => error.message.toLowerCase().includes(m)))
     )
   }
@@ -84,6 +85,7 @@ export class ParadymWalletBiometricAuthenticationNotEnabledError extends Paradym
     return (
       error instanceof Error &&
       (error.name === 'UserAuthenticationUnavailableError' ||
+        ('code' in error && notEnabledCodes.includes(error.code as string)) ||
         notEnabledMessages.some((m) => error.message.toLowerCase().includes(m)))
     )
   }
