@@ -203,6 +203,11 @@ export const VerifyPartySlide = ({
     router.push(`trust?${searchParams}`)
   })
 
+  // An acceptor PSP asks for a payment on behalf of a payee, so the user learns here who is paid,
+  // before the consent screen names the payee as the only party
+  const isPaymentForOtherParty =
+    type === 'payment' && payee && name && payee.trim().toLowerCase() !== name.trim().toLowerCase()
+
   const header = (
     <YStack gap="5" pt="5">
       {logo?.url && (
@@ -264,7 +269,14 @@ export const VerifyPartySlide = ({
           </Paragraph>
         ) : type === 'payment' ? (
           <Paragraph center px="5">
-            {name ? (
+            {isPaymentForOtherParty ? (
+              <Trans
+                id="verifyPartySlide.paymentForPayeeSubtitle"
+                comment="Shown on the trust screen when an organization requests a payment that is paid to someone else, the payee"
+              >
+                {name} wants to request a payment from you on behalf of {payee}.
+              </Trans>
+            ) : name ? (
               <Trans id="verifyPartySlide.paymentSubtitle">{name} wants to request a payment from you.</Trans>
             ) : (
               <Trans id="verifyPartySlide.paymentSubtitleUnknownOrganization">
@@ -307,28 +319,8 @@ export const VerifyPartySlide = ({
     </YStack>
   )
 
-  // An acceptor PSP asks for a payment on behalf of a payee, so the user learns here who is paid,
-  // before the consent screen names the payee as the only party
-  const isPaymentForOtherParty =
-    type === 'payment' && payee && name && payee.trim().toLowerCase() !== name.trim().toLowerCase()
-
   const trustDetails = (
     <YStack gap="5">
-      {isPaymentForOtherParty && (
-        <InfoButton
-          variant="info"
-          title={t({
-            id: 'verifyPartySlide.paymentForPayee',
-            message: `Payment for ${payee}`,
-            comment: 'Shown on the trust screen when an organization requests a payment that goes to someone else',
-          })}
-          description={t({
-            id: 'verifyPartySlide.paymentForPayeeDescription',
-            message: `${name} requests this payment on behalf of ${payee}.`,
-            comment: 'Explains that the requesting organization asks for a payment that is paid to the payee',
-          })}
-        />
-      )}
       {/* Only a recognized organization is checked against its registration, so the warning takes its place */}
       {registrationWarning ? (
         <InfoButton variant="danger" title={registrationWarning.title} description={registrationWarning.description} />

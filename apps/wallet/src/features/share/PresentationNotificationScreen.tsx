@@ -222,6 +222,7 @@ export function PresentationNotificationScreen({
             step: 'success',
             progress: 100,
             backIsCancel: true,
+            scrollsOwnContent: true,
             // The second pane lists the shared cards
             ownsWideLayout: !!submission,
             screen: (
