@@ -136,6 +136,7 @@ export function PresentationSlides({ isExisting, proofExchangeId, onCancel, onCo
           step: 'success',
           progress: 100,
           backIsCancel: true,
+          scrollsOwnContent: true,
           screen: <PresentationSuccessSlide showReturnToApp verifierName={verifierName} onComplete={onComplete} />,
         },
       ]}

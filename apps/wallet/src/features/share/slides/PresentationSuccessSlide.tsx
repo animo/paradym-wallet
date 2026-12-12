@@ -8,6 +8,7 @@ import {
   Heading,
   HeroIcons,
   Paragraph,
+  ScrollView,
   Stack,
   TwoPane,
   useSpringify,
@@ -100,128 +101,133 @@ export const PresentationSuccessSlide = ({
     </YStack>
   )
 
+  const body = (
+    <YStack grow={1} mt="8" gap="5" key="12345" justify={ownsWideLayout ? 'center' : undefined}>
+      {/* A payment leaves it out, next to its summary the screen gets too busy */}
+      {!ownsWideLayout && !payment && illustration}
+      <YStack gap="5" p="5" items="center">
+        {/* The same mark as a stored card gets, where the illustration doesn't show */}
+        {(ownsWideLayout || payment) && <HeroIcons.ShieldCheckFilled color="primary-500" size={48} />}
+        {payment ? (
+          <>
+            <Heading>
+              {payment.kind === 'mandate'
+                ? t({
+                    id: 'presentationSuccess.mandateAuthorised',
+                    message: 'Mandate authorised',
+                    comment: 'Title after the user authorised a mandate and its first payment',
+                  })
+                : payment.kind === 'transaction'
+                  ? t({
+                      id: 'presentationSuccess.transactionAuthorised',
+                      message: 'Transaction authorised',
+                      comment:
+                        'Title after the user authorised a bank transaction that is not a plain payment, such as a transfer or standing order',
+                    })
+                  : t({
+                      id: 'presentationSuccess.paymentAuthorised',
+                      message: 'Payment authorised',
+                      comment: 'Title after the user authorised a payment, which the bank still has to carry out',
+                    })}
+            </Heading>
+            {/* Authorised, not paid: the bank still carries the payment out. */}
+            <Paragraph text="center">
+              {!payment.canFollowStatus
+                ? payment.issuer
+                  ? t({
+                      id: 'presentationSuccess.processingByIssuer',
+                      message: `${payment.issuer} is now processing it.`,
+                      comment:
+                        'Shown after a payment was authorised whose status the wallet cannot follow, naming the bank that processes it',
+                    })
+                  : t({
+                      id: 'presentationSuccess.processing',
+                      message: 'Your bank is now processing it.',
+                      comment: 'Shown after a payment was authorised whose status the wallet cannot follow',
+                    })
+                : payment.issuer
+                  ? t({
+                      id: 'presentationSuccess.paymentProcessingByIssuer',
+                      message: `${payment.issuer} is now processing it. You can follow it in Activity.`,
+                      comment: 'Shown after a payment was authorised, naming the bank that processes it',
+                    })
+                  : t({
+                      id: 'presentationSuccess.paymentProcessing',
+                      message: 'Your bank is now processing it. You can follow it in Activity.',
+                      comment: 'Shown after a payment was authorised',
+                    })}
+            </Paragraph>
+            {(payment.payee || payment.amount || payment.card) && (
+              <YStack w="100%" rounded="6" bg="grey-50" borderWidth={1} borderColor="grey-200" p="4" gap="3">
+                {payment.payee && (
+                  <PaymentSummaryRow
+                    label={t({ id: 'presentationSuccess.paymentTo', message: 'To', comment: 'Payee of a payment' })}
+                    value={payment.payee}
+                  />
+                )}
+                {payment.amount && (
+                  <PaymentSummaryRow
+                    label={t({
+                      id: 'presentationSuccess.paymentAmount',
+                      message: 'Amount',
+                      comment: 'Amount of a payment',
+                    })}
+                    value={formatAmount(payment.amount, i18n.locale)}
+                  />
+                )}
+                {payment.card && (
+                  <PayingAccount>
+                    <CardRow
+                      card={{ credential: payment.card }}
+                      artwork={credentialSvgArtwork(payment.card.display.svg)}
+                      wrap
+                    />
+                  </PayingAccount>
+                )}
+              </YStack>
+            )}
+          </>
+        ) : (
+          <>
+            <Heading>{t(commonMessages.success)}</Heading>
+
+            <Paragraph text="center">
+              {verifierName ? (
+                <Trans
+                  id="presentationSuccess.messageWithVerifier"
+                  comment="Shown after credentials are shared with a specific verifier"
+                >
+                  Your information has been shared with <Paragraph fontWeight="semiBold">{verifierName}</Paragraph>.
+                </Trans>
+              ) : (
+                <Trans id="presentationSuccess.message" comment="Shown after credentials are shared (no verifier name)">
+                  Your information has been shared.
+                </Trans>
+              )}
+            </Paragraph>
+          </>
+        )}
+      </YStack>
+    </YStack>
+  )
+
+  const footer = (
+    <Stack gap="3" borderTopWidth="1" borderColor="grey-200" paddingRight="5" paddingLeft="5" pt="2" mx="-5">
+      {showReturnToApp && (
+        <Paragraph variant="annotation" text="center">
+          {t(commonMessages.returnToPreviousApp)}
+        </Paragraph>
+      )}
+      <Button.Solid scaleOnPress onPress={onComplete}>
+        {buttonLabel} <HeroIcons.ArrowRight size={20} color="white" />
+      </Button.Solid>
+    </Stack>
+  )
+
   const content = (
     <YStack grow={1} justify="space-between">
-      <YStack grow={1} mt="8" gap="5" key="12345" justify={ownsWideLayout ? 'center' : undefined}>
-        {!ownsWideLayout && illustration}
-        <YStack gap="5" p="5" items="center">
-          {/* The same mark as a stored card gets, where the illustration doesn't show */}
-          {ownsWideLayout && <HeroIcons.ShieldCheckFilled color="primary-500" size={48} />}
-          {payment ? (
-            <>
-              <Heading>
-                {payment.kind === 'mandate'
-                  ? t({
-                      id: 'presentationSuccess.mandateAuthorised',
-                      message: 'Mandate authorised',
-                      comment: 'Title after the user authorised a mandate and its first payment',
-                    })
-                  : payment.kind === 'transaction'
-                    ? t({
-                        id: 'presentationSuccess.transactionAuthorised',
-                        message: 'Transaction authorised',
-                        comment:
-                          'Title after the user authorised a bank transaction that is not a plain payment, such as a transfer or standing order',
-                      })
-                    : t({
-                        id: 'presentationSuccess.paymentAuthorised',
-                        message: 'Payment authorised',
-                        comment: 'Title after the user authorised a payment, which the bank still has to carry out',
-                      })}
-              </Heading>
-              {/* Authorised, not paid: the bank still carries the payment out. */}
-              <Paragraph text="center">
-                {!payment.canFollowStatus
-                  ? payment.issuer
-                    ? t({
-                        id: 'presentationSuccess.processingByIssuer',
-                        message: `${payment.issuer} is now processing it.`,
-                        comment:
-                          'Shown after a payment was authorised whose status the wallet cannot follow, naming the bank that processes it',
-                      })
-                    : t({
-                        id: 'presentationSuccess.processing',
-                        message: 'Your bank is now processing it.',
-                        comment: 'Shown after a payment was authorised whose status the wallet cannot follow',
-                      })
-                  : payment.issuer
-                    ? t({
-                        id: 'presentationSuccess.paymentProcessingByIssuer',
-                        message: `${payment.issuer} is now processing it. You can follow it in Activity.`,
-                        comment: 'Shown after a payment was authorised, naming the bank that processes it',
-                      })
-                    : t({
-                        id: 'presentationSuccess.paymentProcessing',
-                        message: 'Your bank is now processing it. You can follow it in Activity.',
-                        comment: 'Shown after a payment was authorised',
-                      })}
-              </Paragraph>
-              {(payment.payee || payment.amount || payment.card) && (
-                <YStack w="100%" rounded="6" bg="grey-50" borderWidth={1} borderColor="grey-200" p="4" gap="3">
-                  {payment.payee && (
-                    <PaymentSummaryRow
-                      label={t({ id: 'presentationSuccess.paymentTo', message: 'To', comment: 'Payee of a payment' })}
-                      value={payment.payee}
-                    />
-                  )}
-                  {payment.amount && (
-                    <PaymentSummaryRow
-                      label={t({
-                        id: 'presentationSuccess.paymentAmount',
-                        message: 'Amount',
-                        comment: 'Amount of a payment',
-                      })}
-                      value={formatAmount(payment.amount, i18n.locale)}
-                    />
-                  )}
-                  {payment.card && (
-                    <PayingAccount>
-                      <CardRow
-                        card={{ credential: payment.card }}
-                        artwork={credentialSvgArtwork(payment.card.display.svg)}
-                        wrap
-                      />
-                    </PayingAccount>
-                  )}
-                </YStack>
-              )}
-            </>
-          ) : (
-            <>
-              <Heading>{t(commonMessages.success)}</Heading>
-
-              <Paragraph text="center">
-                {verifierName ? (
-                  <Trans
-                    id="presentationSuccess.messageWithVerifier"
-                    comment="Shown after credentials are shared with a specific verifier"
-                  >
-                    Your information has been shared with <Paragraph fontWeight="semiBold">{verifierName}</Paragraph>.
-                  </Trans>
-                ) : (
-                  <Trans
-                    id="presentationSuccess.message"
-                    comment="Shown after credentials are shared (no verifier name)"
-                  >
-                    Your information has been shared.
-                  </Trans>
-                )}
-              </Paragraph>
-            </>
-          )}
-        </YStack>
-      </YStack>
-
-      <Stack gap="3" borderTopWidth="1" borderColor="grey-200" paddingRight="5" paddingLeft="5" pt="2" mx="-5">
-        {showReturnToApp && (
-          <Paragraph variant="annotation" text="center">
-            {t(commonMessages.returnToPreviousApp)}
-          </Paragraph>
-        )}
-        <Button.Solid scaleOnPress onPress={onComplete}>
-          {buttonLabel} <HeroIcons.ArrowRight size={20} color="white" />
-        </Button.Solid>
-      </Stack>
+      {body}
+      {footer}
     </YStack>
   )
 
@@ -260,7 +266,15 @@ export const PresentationSuccessSlide = ({
     )
   }
 
-  return content
+  // Kept to the window's height by the step's `scrollsOwnContent`, so the button stays at the bottom
+  return (
+    <YStack flex={1} justify="space-between">
+      <ScrollView px="5" mx="-5">
+        {body}
+      </ScrollView>
+      {footer}
+    </YStack>
+  )
 }
 
 function PaymentSummaryRow({ label, value }: { label: string; value: string }) {

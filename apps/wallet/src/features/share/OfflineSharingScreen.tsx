@@ -59,6 +59,7 @@ export function OfflineSharingScreen({
             step: 'success',
             progress: 100,
             backIsCancel: true,
+            scrollsOwnContent: true,
             // The second pane lists the shared cards
             ownsWideLayout: !!submission,
             screen: <PresentationSuccessSlide onComplete={onComplete} submission={submission} />,
