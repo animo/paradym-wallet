@@ -31,6 +31,9 @@ patchedDependencies:
   react-native@0.88.1: patches/react-native@0.88.1.patch
   # Android layout animation fixes from Reanimated main (#10808, #10811, #10812, #10817), not released yet
   react-native-reanimated@4.7.1: patches/react-native-reanimated@4.7.1.patch
+  # iOS build fix for React Native 0.88 ('jserrorhandler/ErrorUtils.h' file not found, https://github.com/margelo/nitro/issues/2052).
+  # Nitro main has it (#2046), not released yet: remove once 0.37.3 is out.
+  react-native-nitro-modules@0.37.2: patches/react-native-nitro-modules@0.37.2.patch
 
 allowBuilds:
   '@hyperledger/anoncreds-react-native': true
