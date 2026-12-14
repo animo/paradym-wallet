@@ -36,9 +36,7 @@ export type FormattedTransactionDataQesAuthorization = {
 }
 
 export type FormattedTransactionData =
-  | FormattedTransactionDataPaymentSingle
-  | FormattedTransactionDataQesAuthorization
-  | FormattedTransactionDataPaso
+  FormattedTransactionDataPaymentSingle | FormattedTransactionDataQesAuthorization | FormattedTransactionDataPaso
 
 /**
  * The transaction a request asks the user to authorize, whichever specification defines it.

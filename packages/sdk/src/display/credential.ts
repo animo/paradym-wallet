@@ -27,10 +27,7 @@ import { getAttributesAndMetadataForSdJwtPayload, getSdJwtCredentialDisplay } fr
 import { getW3cCredentialDisplay, getW3cIssuerDisplay } from './w3c'
 
 export type CredentialForDisplayId =
-  | `w3c-credential-${string}`
-  | `sd-jwt-vc-${string}`
-  | `mdoc-${string}`
-  | `w3c-v2-credential-${string}`
+  `w3c-credential-${string}` | `sd-jwt-vc-${string}` | `mdoc-${string}` | `w3c-v2-credential-${string}`
 
 export interface DisplayImage {
   url?: string

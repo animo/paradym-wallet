@@ -13,7 +13,7 @@ overrides:
   react-dom: 19.3.0
   # Pin exactly: newer react-native releases exist and open-ended peer ranges (tamagui, askar,
   # masked-view, wallet-sdk) would otherwise hoist it over the SDK 58 version.
-  react-native: 0.88.1
+  react-native: 0.88.2
   # Security fix (valibot ReDoS, Dependabot alerts 71 and 182): @sphereon/ssi-types (via @credo-ts/core) pins dcql 1.0.1,
   # which pins valibot 1.0.0-beta.8. No newer ssi-types release changes this, and ssi-types never imports dcql.
   'dcql@1.0.1>valibot': ^1.4.2
@@ -28,7 +28,7 @@ overrides:
 
 patchedDependencies:
   # Patches required for DC API
-  react-native@0.88.1: patches/react-native@0.88.1.patch
+  react-native@0.88.2: patches/react-native@0.88.2.patch
   # Android layout animation fixes from Reanimated main (#10808, #10811, #10812, #10817), not released yet
   react-native-reanimated@4.7.1: patches/react-native-reanimated@4.7.1.patch
   # iOS build fix for React Native 0.88 ('jserrorhandler/ErrorUtils.h' file not found, https://github.com/margelo/nitro/issues/2052).
@@ -48,13 +48,13 @@ allowBuilds:
   secp256k1: false
 
 catalog:
-  expo: ^58.1.1
-  react-native: 0.88.1
+  expo: ^58.1.3
+  react-native: 0.88.2
   react: 19.3.0
   "@types/react": ~19.3.3
   typescript: ~6.0.3
-  "@tanstack/react-query": ^5.108.5
-  tsdown: ^0.23.8
+  "@tanstack/react-query": ^5.108.7
+  tsdown: ^0.23.10
 
   # Babel
   "@babel/core": ^7.29.0
@@ -94,7 +94,7 @@ catalog:
 
   # React Native
   react-native-heroicons: ^4.0.0
-  lucide-react-native: ^1.88.0
+  lucide-react-native: ^1.91.0
   "@react-native-masked-view/masked-view": 0.3.2
   "@react-native-picker/picker": 2.11.4
   react-native-keychain: ^11.0.0
@@ -103,20 +103,20 @@ catalog:
   react-native-reanimated: 4.7.1
   react-native-worklets: 0.13.0
   react-native-safe-area-context: ~5.11.1
-  react-native-screens: 4.30.1
+  react-native-screens: 4.31.0
   react-native-svg: 15.16.0
   # React Native FS is not maintained, and doesn't support new Arch
   # this seems to be the best maintained fork. We might want to switch
   # to Expo FileSystem, but Credo depends on react-native-fs
-  "react-native-fs": "npm:@dr.pogodin/react-native-fs@~2.40.4"
+  "react-native-fs": "npm:@dr.pogodin/react-native-fs@~2.41.0"
   react-native-mmkv: ^4.3.2
-  react-native-qrcode-svg: ^6.3.57
+  react-native-qrcode-svg: ^6.3.59
   react-native-reanimated-carousel: ^5.2.2
   react-native-nitro-modules: ^0.37.2
   # OpenSSL through Nitro. Only used for RSA signature verification: askar and the secure
   # environment are both EC-only, so without it an issuer chaining up to an RSA CA cannot be
   # verified at all. react-native-quick-base64 is its peer dependency.
-  react-native-quick-crypto: ^1.1.10
+  react-native-quick-crypto: ^1.1.11
   react-native-quick-base64: ^3.0.3
   burnt: ^0.13.0
   "@react-native-community/blur": ^4.4.1
@@ -124,35 +124,35 @@ catalog:
   '@shopify/react-native-skia': 2.14.0
 
   # Lingui (i18n)
-  "@lingui/babel-plugin-lingui-macro": ^6.12.0
-  "@lingui/cli": ^6.12.0
-  "@lingui/format-json": ^6.12.0
+  "@lingui/babel-plugin-lingui-macro": ^6.13.0
+  "@lingui/cli": ^6.13.0
+  "@lingui/format-json": ^6.13.0
 
   # Expo (SDK 58 uses unified 58.x versioning across expo-* packages)
   # Versions aligned with Expo SDK 58 bundledNativeModules.
   expo-crypto: ~58.0.9
-  expo-camera: ~58.0.14
+  expo-camera: ~58.0.15
   expo-network: ~58.0.6
   expo-application: ~58.1.2
   expo-asset: ~58.0.21
   expo-blur: ~58.0.6
   expo-constants: ~58.0.16
-  expo-dev-client: ~58.0.22
+  expo-dev-client: ~58.0.23
   expo-device: ~58.0.5
-  expo-file-system: ~58.0.16
+  expo-file-system: ~58.0.18
   expo-font: ~58.0.12
   expo-haptics: ~58.0.8
   expo-image: ~58.0.19
   expo-image-manipulator: ~58.0.16
   expo-linear-gradient: ~58.0.4
   expo-linking: ~58.0.17
-  expo-router: ~58.0.34
-  expo-secure-store: ~58.0.3
+  expo-router: ~58.1.0
+  expo-secure-store: ~58.0.4
   expo-splash-screen: ~58.0.15
   expo-system-ui: ~58.0.7
   expo-web-browser: ~58.1.0
   expo-build-properties: ~58.0.12
-  expo-build-disk-cache: ^0.8.0
+  expo-build-disk-cache: ^0.8.1
   expo-localization: ~58.0.5
   "@expo-google-fonts/open-sans": ^0.4.2
   "@expo-google-fonts/raleway": ^0.4.2

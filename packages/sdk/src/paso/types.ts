@@ -176,16 +176,7 @@ export interface PasoResolvedRiskSignal {
  * [RFC8176] values plus the two biometric strength values the registry adds.
  */
 export type PasoAuthenticationMethod =
-  | 'pin'
-  | 'pwd'
-  | 'hwk'
-  | 'swk'
-  | 'otp'
-  | 'bio_strong'
-  | 'bio_weak'
-  | 'fpt'
-  | 'face'
-  | 'iris'
+  'pin' | 'pwd' | 'hwk' | 'swk' | 'otp' | 'bio_strong' | 'bio_weak' | 'fpt' | 'face' | 'iris'
 
 /**
  * [PaSO Core] Section 6.1 — the SCA response claims.
