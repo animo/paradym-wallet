@@ -46,6 +46,7 @@ import {
   type TransactionStatusMetadata,
 } from '../metadata/credentials'
 import { getCredentialBindingResolver } from '../openid4vc/credentialBindingResolver'
+import { credentialResponseEncryption } from '../openid4vc/credentialResponseEncryption'
 import { getCredentialDisplayForOffer } from '../openid4vc/func/getCredentialDisplayForOffer'
 import { type CredentialsForProofRequest, resolveCredentialRequest } from '../openid4vc/func/resolveCredentialRequest'
 import { addSdJwtVcSvgTemplateToRecord } from '../openid4vc/svgTemplates'
@@ -340,6 +341,7 @@ export const receiveCredentialFromOpenId4VciOffer = async ({
       resolveCredentialKeyOptions: paradym.resolveCredentialKeyOptions,
       requestBatch,
     }),
+    credentialResponseEncryption,
   })
 
   const creds = await Promise.all(
