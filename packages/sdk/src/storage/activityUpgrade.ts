@@ -20,9 +20,7 @@ type LegacyPresentationActivityCredential = {
 }
 
 type StoredPresentationActivityCredential =
-  | PresentationActivityCredential
-  | LegacyPresentationActivityCredential
-  | PresentationActivityCredentialNotFound
+  PresentationActivityCredential | LegacyPresentationActivityCredential | PresentationActivityCredentialNotFound
 
 const isLegacyCredential = (
   credential: StoredPresentationActivityCredential

@@ -81,8 +81,7 @@ import type { DistributedOmit } from './types'
 import { reset } from './utils/reset'
 
 export type ParadymWalletSdkResult<T extends Record<string, unknown> = Record<string, unknown>> =
-  | ({ success: true } & T)
-  | { success: false; message: string; cause?: string }
+  ({ success: true } & T) | { success: false; message: string; cause?: string }
 
 export type ParadymWalletSdkOptions = Omit<SetupAgentOptions, 'openId4VcConfiguration'> &
   Pick<ParadymWalletSdkSharedOptions, 'openId4VcConfiguration' | 'trustMechanisms'> &
