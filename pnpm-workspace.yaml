@@ -66,7 +66,7 @@ catalog:
   rxjs: ^7.8.2
   query-string: ^9.5.1
   "@animo-id/expo-secure-environment": 0.3.0
-  "@animo-id/expo-digital-credentials-api": 0.7.1-alpha.0
+  "@animo-id/expo-digital-credentials-api": 0.7.1
   expo-mdoc-data-transfer: 0.2.1
   "@owf/mdoc": ^0.9.3
   "@owf/cose": ^0.7.0
@@ -177,4 +177,4 @@ minimumReleaseAgeExclude:
   - '@credo-ts/webvh@0.8.0-alpha-20261130091708'
   - expo-mdoc-data-transfer@0.2.1
   - zod@4.6.1
-  - '@animo-id/expo-digital-credentials-api@0.7.1-alpha.0'
+  - '@animo-id/expo-digital-credentials-api@0.7.1'
