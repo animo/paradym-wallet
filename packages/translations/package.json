@@ -12,7 +12,7 @@
 	},
 	"dependencies": {
 		"@formatjs/intl-locale": "^5.6.0",
-		"@formatjs/intl-pluralrules": "^7.2.1",
+		"@formatjs/intl-pluralrules": "^8.0.0",
 		"@lingui/core": "^6.13.0",
 		"@lingui/react": "^6.13.0",
 		"expo-localization": "catalog:"
