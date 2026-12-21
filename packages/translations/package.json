@@ -11,7 +11,7 @@
 		"translate-finalize": "node ./scripts/translate-finalize.js"
 	},
 	"dependencies": {
-		"@formatjs/intl-locale": "^5.6.0",
+		"@formatjs/intl-locale": "^5.6.1",
 		"@formatjs/intl-pluralrules": "^7.2.1",
 		"@lingui/core": "^6.13.0",
 		"@lingui/react": "^6.13.0",
