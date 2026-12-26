@@ -25,6 +25,9 @@ overrides:
   # pin tar 7 in all releases. They only call tar.extract({ file, cwd, strip }), which works the same in tar 8.
   '@openwallet-foundation/askar-shared@0.7.1>tar': ^8.0.0
   '@hyperledger/anoncreds-shared@0.6.0>tar': ^8.0.0
+  # Security fix (domutils getFeed DoS, https://github.com/animo/paradym-wallet/security/dependabot/295 and /296): css-select 5.2.2
+  # pins domutils ^3. It comes from react-native-svg, whose latest release (15.16.2) still depends on css-select ^5.
+  'css-select@5.2.2>domutils': ^4.1.0
 
 patchedDependencies:
   # Patches required for DC API
