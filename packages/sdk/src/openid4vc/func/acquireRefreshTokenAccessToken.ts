@@ -46,10 +46,12 @@ export async function acquireRefreshTokenAccessToken({
     dpop: dpop
       ? {
           nonce: dpop.nonce,
+          // The DPoP header has the jwk as is, so the KMS key id goes in the signer `kid`, as Credo does
           signer: {
             method: 'jwk',
             alg: dpop.alg,
-            publicJwk: dpop.jwk.toJson(),
+            publicJwk: dpop.jwk.toJson({ includeKid: false }),
+            kid: dpop.jwk.hasKeyId ? dpop.jwk.keyId : undefined,
           },
         }
       : undefined,
