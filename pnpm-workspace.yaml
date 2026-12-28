@@ -110,7 +110,7 @@ catalog:
   # React Native FS is not maintained, and doesn't support new Arch
   # this seems to be the best maintained fork. We might want to switch
   # to Expo FileSystem, but Credo depends on react-native-fs
-  "react-native-fs": "npm:@dr.pogodin/react-native-fs@~2.42.0"
+  "react-native-fs": "npm:@dr.pogodin/react-native-fs@~2.41.0"
   react-native-mmkv: ^4.3.2
   react-native-qrcode-svg: ^6.3.60
   react-native-reanimated-carousel: ^5.2.2
