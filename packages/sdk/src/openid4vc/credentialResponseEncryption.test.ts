@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import { generateKeyPairSync, randomBytes } from 'node:crypto'
 import { test } from 'node:test'
-import { type AgentContext, ConsoleLogger, JweService, JwsService, Kms, LogLevel } from '@credo-ts/core'
+import { type AgentContext, ConsoleLogger, JweService, Kms, LogLevel } from '@credo-ts/core'
 import {
   OpenId4VcHolderApi,
   OpenId4VciHolderService,
@@ -9,7 +9,7 @@ import {
 } from '@credo-ts/openid4vc'
 import { credentialResponseEncryption } from './credentialResponseEncryption'
 
-// These tests run Credo's holder with the mode the SDK passes, against a fake issuer. The KMS, JWS and JWE services
+// These tests run Credo's holder with the mode the SDK passes, against a fake issuer. The KMS and JWE service
 // are stubbed, so they check what the wallet sends and which keys it uses, not the cryptography.
 
 const credentialIssuer = 'https://issuer.example'
@@ -97,9 +97,8 @@ function setup(issuerEncryptionMetadata: object) {
       deletedKeys.push(keyId)
       return true
     },
-  }
-  const jwsService = {
-    createJwsCompact: async () => `${base64Url({ alg: 'ES256' })}.${base64Url({})}.signature`,
+    // Signs the proof of possession
+    sign: async () => ({ signature: new Uint8Array(64) }),
   }
   const jweService = {
     encryptJweCompact: async (
@@ -121,7 +120,6 @@ function setup(issuerEncryptionMetadata: object) {
 
   const services = new Map<unknown, unknown>([
     [Kms.KeyManagementApi, kms],
-    [JwsService, jwsService],
     [JweService, jweService],
   ])
   const resolve = (token: unknown) => services.get(token) ?? {}
