@@ -10,7 +10,6 @@ overrides:
   # (via react-native-web/tamagui) would otherwise drag in newer react than the
   # catalog-pinned native one. Pin everything to the SDK 58 versions.
   react: 'catalog:'
-  react-dom: 19.3.0
   # Pin exactly: newer react-native releases exist and open-ended peer ranges (tamagui, askar,
   # masked-view, wallet-sdk) would otherwise hoist it over the SDK 58 version.
   react-native: 0.88.2

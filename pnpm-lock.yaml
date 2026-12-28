@@ -291,7 +291,6 @@ catalogs:
 
 overrides:
   react: 19.3.0
-  react-dom: 19.3.0
   react-native: 0.88.2
   dcql@1.0.1>valibot: ^1.4.2
   '@credo-ts/cheqd@0.8.0-alpha-20261125111052>@credo-ts/core': 0.8.0-alpha-20261130091708
@@ -1792,7 +1791,7 @@ packages:
       '@expo/log-box': ^56.0.13
       expo: '*'
       react: 19.3.0
-      react-dom: 19.3.0
+      react-dom: '*'
       react-native: 0.88.2
     peerDependenciesMeta:
       react-dom:
@@ -1860,7 +1859,7 @@ packages:
       expo-router: '*'
       expo-server: ^58.1.1
       react: 19.3.0
-      react-dom: 19.3.0
+      react-dom: '*'
       react-server-dom-webpack: ~19.0.1 || ~19.1.2 || ~19.2.1 || ~19.3.0
     peerDependenciesMeta:
       '@expo/metro-runtime':
@@ -1904,7 +1903,7 @@ packages:
     resolution: {integrity: sha512-cC52bHwM/n/CxS87FH0yWdngEZrjdtLW/qVruo68qg+prK7ZQ4YGdut2GyDVpoGeAYe/h899rVeOVm6Oi40k2A==}
     peerDependencies:
       react: 19.3.0
-      react-dom: 19.3.0
+      react-dom: '>=16.8.0'
 
   '@floating-ui/react-native@0.10.9':
     resolution: {integrity: sha512-8lLF/hrfCLPSeMljMbFi/cxVjtFTZyg1XHFiuZtXirbBiEfTvCgD0a1YUo2fpG4wa9Fa8Nz4HSq4TmdV+JuxwQ==}
@@ -2420,7 +2419,7 @@ packages:
       '@types/react': '*'
       '@types/react-dom': '*'
       react: 19.3.0
-      react-dom: 19.3.0
+      react-dom: ^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc
     peerDependenciesMeta:
       '@types/react':
         optional: true
@@ -2469,7 +2468,7 @@ packages:
       '@types/react': '*'
       '@types/react-dom': '*'
       react: 19.3.0
-      react-dom: 19.3.0
+      react-dom: ^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc
     peerDependenciesMeta:
       '@types/react':
         optional: true
@@ -2482,7 +2481,7 @@ packages:
       '@types/react': '*'
       '@types/react-dom': '*'
       react: 19.3.0
-      react-dom: 19.3.0
+      react-dom: ^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc
     peerDependenciesMeta:
       '@types/react':
         optional: true
@@ -2495,7 +2494,7 @@ packages:
       '@types/react': '*'
       '@types/react-dom': '*'
       react: 19.3.0
-      react-dom: 19.3.0
+      react-dom: ^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc
     peerDependenciesMeta:
       '@types/react':
         optional: true
@@ -2517,7 +2516,7 @@ packages:
       '@types/react': '*'
       '@types/react-dom': '*'
       react: 19.3.0
-      react-dom: 19.3.0
+      react-dom: ^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc
     peerDependenciesMeta:
       '@types/react':
         optional: true
@@ -2924,7 +2923,7 @@ packages:
     resolution: {integrity: sha512-3ALUv/b/hXKx0VJDk4HwbTdP9wQh0JCM7HJnluWvNwCFkrVqbWQGwvSG71dhzObi+5MWHbW4Wv69dJFoevxHGA==}
     peerDependencies:
       react: 19.3.0
-      react-dom: 19.3.0
+      react-dom: '*'
 
   '@tamagui/animations-motion@3.3.3':
     resolution: {integrity: sha512-jun02jlSlPbKhjrtTYFFm1Nmfgb7Fv3sffauDhN8409FShELwtCUGeQ2rKcxDYQu9A5DdCvw1oGoMN1Rx+5/Bg==}
@@ -3034,7 +3033,7 @@ packages:
     resolution: {integrity: sha512-A3S9Jo4eKnSxQUmNpovL9qoOrDdby2qEBYLtSgmO+XfWcBSUp30Q+EQZIvDQfl0nHjyFwzLRzggm/lIs8KZUmw==}
     peerDependencies:
       react: 19.3.0
-      react-dom: 19.3.0
+      react-dom: '*'
 
   '@tamagui/dom@3.3.3':
     resolution: {integrity: sha512-Xm62lfSLtmFlptT/M8HubyEmrKex43joFXhqURogvrshwkkrj7B/UVr/E0NzAmylRQbAgQu+kwzNYeUZkIa1WA==}
@@ -3069,7 +3068,7 @@ packages:
     resolution: {integrity: sha512-n4HuYRFSaGKy6RSHTDR5yc2FZY1JXgXaHvBL7iw89sXCYn6AiLjTBgznHlWx2eH+nmGz2wfZa/ZZtHiYs/y8vg==}
     peerDependencies:
       react: 19.3.0
-      react-dom: 19.3.0
+      react-dom: '*'
 
   '@tamagui/focus-guard@3.3.3':
     resolution: {integrity: sha512-sLLIwVIMgyyH8KX84Lh5DBw4JWVBEIWzKKC+OZnkeXr1O7NsICltG4JGVUXWl0/YlrLCpWRsVXGgrEy4lOuHRQ==}
@@ -3212,14 +3211,14 @@ packages:
     resolution: {integrity: sha512-gB6Ce4YcNKPLi5Iaj1dWTBSP/oPUfREGjHc1cVftirVVqfIMwLlaX7llperYHsS5htF5eBCa+V5qRK7SXXcyfw==}
     peerDependencies:
       react: 19.3.0
-      react-dom: 19.3.0
+      react-dom: '*'
       react-native-web: '*'
 
   '@tamagui/portal@3.3.3':
     resolution: {integrity: sha512-0LgpS0YGvQHXAShIAtBA5Dim91/kb9UOkjfGBmV+WwXRjU9cVfAo8YkiPqr6cUx6EalU6xUke9ya/pgbGi0MIQ==}
     peerDependencies:
       react: 19.3.0
-      react-dom: 19.3.0
+      react-dom: '*'
 
   '@tamagui/progress@3.3.3':
     resolution: {integrity: sha512-RW3LG8TSPgQqQNYvPSB4rq6vXlUJol+xDO09tgXay/nriQe2vpDvzKEtYjSSoFGi4RPbF1KOVCWSIjqYTntFPQ==}
@@ -3280,7 +3279,7 @@ packages:
     resolution: {integrity: sha512-Cpq1v9Xk7EExfWI2HMOAQ9As1SSK0Z+kVaBLMJD3YldGVE1vf1dNb4iNuvYq1yaS2FElda/bJf7k930nfI1TyA==}
     peerDependencies:
       react: 19.3.0
-      react-dom: 19.3.0
+      react-dom: '*'
 
   '@tamagui/separator@3.3.3':
     resolution: {integrity: sha512-iqw+xPsI5ypyxGUcPjfCwRUxjoss8rZOfyH6+E3pBYDXc2kGJuMJzIiapsbhnhhRHWkcjx65c+2UKiwDVolkew==}
@@ -3477,7 +3476,7 @@ packages:
     resolution: {integrity: sha512-ajUCISdGcVRHtc9zGDpbHHPWMclGSwcSGHU5zn0vbBZdHNRIFwaoKKMsVg+tyEMwXjS9UnepPOJFeq29x+1ZFw==}
     peerDependencies:
       react: 19.3.0
-      react-dom: 19.3.0
+      react-dom: '*'
 
   '@tamagui/z-index-stack@3.3.3':
     resolution: {integrity: sha512-uJhrdvEe+d/aoB+vRYwTBZjDWT2+Wlx/d68fhL3a9ZrK4S8stUWpII3h8lZvFP7VeRKx/UvBbpsShUWWFLp8Pg==}
@@ -4520,7 +4519,7 @@ packages:
       expo-linking: ^58.0.17
       expo-symbols: ^58.0.5
       react: 19.3.0
-      react-dom: 19.3.0
+      react-dom: '*'
       react-native: 0.88.2
       react-native-gesture-handler: '*'
       react-native-reanimated: '*'
@@ -4601,7 +4600,7 @@ packages:
       '@expo/dom-webview': '*'
       '@expo/metro-runtime': '*'
       react: 19.3.0
-      react-dom: 19.3.0
+      react-dom: '*'
       react-native: 0.88.2
       react-native-web: '*'
       react-native-webview: '*'
@@ -4757,7 +4756,7 @@ packages:
     resolution: {integrity: sha512-g1hZu8WoTwgsoVAaqEEcefhvR03cKGtkmrKaRrWpXhnM3LGR8jl1u2qyJ1PMVlO7LKQHE8TTRQYUlMmnrY4L+g==}
     peerDependencies:
       react: 19.3.0
-      react-dom: 19.3.0
+      react-dom: ^18.0.0 || ^19.0.0
       remix: ^3.1.0
     peerDependenciesMeta:
       react:
@@ -5499,7 +5498,7 @@ packages:
     resolution: {integrity: sha512-Oc+jjq/AyhwsnEUaAq2xEu/SsfKTphgsXqoxddTSLzgTdXZc6FwHcp9RLGSECccTykN1/p3gWUN4kMJAamm+1g==}
     peerDependencies:
       react: 19.3.0
-      react-dom: 19.3.0
+      react-dom: ^18.0.0 || ^19.0.0
       remix: ^3.1.0
     peerDependenciesMeta:
       react:
@@ -6014,7 +6013,7 @@ packages:
     resolution: {integrity: sha512-77B6KlalB4osNIck91TNFixPkYPsTbuNEvw8P7IV+4v4/5wZSBRKZnw0Zhx6YjuauDTz71gc8IW+fVhcBMjr5A==}
     peerDependencies:
       react: 19.3.0
-      react-dom: 19.3.0
+      react-dom: ^18.0.0 || ^19.0.0
 
   react-native-worklets@0.13.0:
     resolution: {integrity: sha512-1OrhAeAKaZF4XrBa4YbPQbKzNOpjh52HDlId8e6ete1OCHNdAlrQHzG4gznJ225EAj3dgQXHViJvK51M9B52jQ==}
@@ -6319,7 +6318,7 @@ packages:
     resolution: {integrity: sha512-W6ZN4p58k8aDKA4XPcx2hpIQXBRAgyiWVkYhT7CvK6D3iAu7xjvVyhQHg2/iaKJZ1XVJ4r7XuwGL+WGEK37i9w==}
     peerDependencies:
       react: 19.3.0
-      react-dom: 19.3.0
+      react-dom: ^18.0.0 || ^19.0.0 || ^19.0.0-rc
 
   source-map-js@1.2.2:
     resolution: {integrity: sha512-KGj/8Y43x35aZVDtt+J4mK1hoLGHULMYfSkODJNQjNDC3oW1PqPoxMwo0pLUsWM/UEGzON/NxeHywEfNXNP3Vw==}
