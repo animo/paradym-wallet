@@ -11,11 +11,11 @@ import {
 } from '@owf/eudi-access-certificate'
 import {
   checkOverAsking,
-  decodeRegistrationCertificateJwt,
+  decodeWRPRC,
   hasAttestationProviderEntitlement,
   type OverAskingResult,
   type ProvidedAttestation,
-  type RegistrationCertificatePayload,
+  type WRPRCPayload,
 } from '@owf/eudi-registration-certificate'
 import { getLocale } from '../config/locale'
 import { findDisplayByLocale } from '../format/attributes'
@@ -41,7 +41,7 @@ export type PartyRegistration = {
 const getHttpsUrl = (url: string | undefined) => (url?.startsWith('https://') ? url : undefined)
 
 export const getPartyRegistration = (
-  registrationCertificate: RegistrationCertificatePayload | undefined,
+  registrationCertificate: WRPRCPayload | undefined,
   accessCertificateContact: AccessCertificateContact
 ): PartyRegistration => {
   // ETSI TS 119 411-8 GEN-6.6.1-07: the access certificate has a support contact too
@@ -75,7 +75,7 @@ export const checkRequestForOverAsking = async (
   trustedLists: TrustedListConfiguration[],
   resolvedAuthorizationRequest: OpenId4VpResolvedAuthorizationRequest,
   accessCertificate: string
-): Promise<{ overAsking?: OverAskingResult; registrationCertificate?: RegistrationCertificatePayload }> => {
+): Promise<{ overAsking?: OverAskingResult; registrationCertificate?: WRPRCPayload }> => {
   if (trustedLists.length === 0) return {}
 
   const { verifier_info, dcql_query } = resolvedAuthorizationRequest.authorizationRequestPayload
@@ -119,7 +119,7 @@ export const checkOfferForRegistration = async (
   trustedLists: TrustedListConfiguration[],
   resolvedCredentialOffer: OpenId4VciResolvedCredentialOffer,
   accessCertificate: string
-): Promise<{ issuerRegistration?: OverAskingResult; registrationCertificate?: RegistrationCertificatePayload }> => {
+): Promise<{ issuerRegistration?: OverAskingResult; registrationCertificate?: WRPRCPayload }> => {
   if (trustedLists.length === 0) return {}
 
   // ETSI TS 119 472-3 ISS-MDATA-REG_CERT-4.2.3-02 and 4.2.3-05, from the signed metadata only
@@ -277,7 +277,7 @@ const verifyRegistrationCertificate = async (
   trustedCertificates: string[],
   accessCertificate: string,
   data: string
-): Promise<RegistrationCertificatePayload | undefined> => {
+): Promise<WRPRCPayload | undefined> => {
   try {
     if (trustedCertificates.length === 0) throw new Error('No registration certificate providers are loaded')
 
@@ -296,7 +296,7 @@ const verifyRegistrationCertificate = async (
     if (!accessCertificateSub) throw new Error('The access certificate has no semantic identifier')
 
     // Checks it follows ETSI TS 119 475 and is bound to the access certificate
-    const { payload } = decodeRegistrationCertificateJwt(jws, accessCertificateSub)
+    const { payload } = decodeWRPRC(jws, accessCertificateSub)
     if (payload.exp !== undefined && payload.exp * 1000 <= Date.now()) {
       throw new Error('The registration certificate has expired')
     }

@@ -1,4 +1,4 @@
-import { TypedArrayEncoder, X509Service } from '@credo-ts/core'
+import { Jwt, TypedArrayEncoder, X509Service } from '@credo-ts/core'
 import { fetchCredentialMetadata } from '@owf/eudi-sca'
 import type { ParadymWalletSdk } from '../ParadymWalletSdk'
 
@@ -30,7 +30,23 @@ export const jwtSignatureVerifier = (sdk: ParadymWalletSdk) => {
   }
 }
 
+// shortcut: @owf/eudi-sca 0.6.0 doesn't limit the response size or reject expired metadata. Drop this fetcher once
+// @owf/eudi-sca is updated, as 0.7.0 does both.
+export const credentialMetadataFetcher =
+  (sdk: ParadymWalletSdk): typeof fetch =>
+  async (url, init) => {
+    // The agent's fetch limits the response size, to 10 MiB by default
+    const response = await sdk.agent.config.fetch(url, init)
+    const { exp } = Jwt.fromSerializedJwt(await response.clone().text()).payload
+    if (exp === undefined || exp * 1000 <= Date.now()) throw new Error('The credential metadata has expired')
+    return response
+  }
+
 export const resolveCredentialMetadataUri = async (sdk: ParadymWalletSdk, credentialMetadataUri: string) => {
-  const credentialMetadata = await fetchCredentialMetadata(jwtSignatureVerifier(sdk), credentialMetadataUri)
+  const credentialMetadata = await fetchCredentialMetadata(
+    jwtSignatureVerifier(sdk),
+    credentialMetadataUri,
+    credentialMetadataFetcher(sdk)
+  )
   return credentialMetadata
 }
