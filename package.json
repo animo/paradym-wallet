@@ -21,7 +21,7 @@
 		"node": ">=22.21.1"
 	},
 	"devDependencies": {
-		"@biomejs/biome": "2.6.11",
+		"@biomejs/biome": "2.6.12",
 		"@changesets/cli": "^3.2.0",
 		"check-dependency-version-consistency": "^6.0.1",
 		"typescript": "catalog:"
